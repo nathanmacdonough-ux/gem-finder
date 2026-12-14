@@ -1,0 +1,1535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spiritual Gem Finder — Weekly Bible Reading Companion</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['Newsreader', 'Georgia', 'serif'],
+          },
+          colors: {
+            paper: {
+              50: '#FAF9F6',
+              100: '#F4F1EA',
+              200: '#E8E3D8',
+              300: '#D6CEBE',
+            },
+            slateink: {
+              700: '#334155',
+              800: '#1E293B',
+              900: '#0F172A',
+            },
+            indigojw: {
+              50: '#EEF2FF',
+              100: '#E0E7FF',
+              600: '#3B4D8B',
+              700: '#2E3D72',
+              800: '#232F5B',
+            },
+            gemamber: {
+              50: '#FFFBEB',
+              100: '#FEF3C7',
+              500: '#D97706',
+              600: '#B45309',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Calm editorial styling with clean typography and zero horizontal overflow */
+    html, body {
+      background-color: #FAF9F6;
+      color: #1E293B;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .editorial-title {
+      font-family: 'Newsreader', Georgia, serif;
+    }
+
+    /* Subtle scrollbar hiding for horizontal pill strips on mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    @keyframes pulseSubtle {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.55; }
+    }
+    .animate-pulse-subtle {
+      animation: pulseSubtle 1.8s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-paper-50 text-slateink-800 antialiased selection:bg-amber-100 selection:text-slateink-900">
+
+  <!-- Non-Frozen Scrollable Editorial Header -->
+  <header class="w-full border-b border-paper-200 bg-white/80">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 pt-5 pb-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div class="flex items-start sm:items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-indigojw-700 text-amber-300 flex items-center justify-center shadow-sm shrink-0 mt-0.5 sm:mt-0">
+            <!-- Faceted Gem SVG Icon -->
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 3h12l4 6-10 13L2 9Z" />
+              <path d="M11 3 8 9l4 13 4-13-3-6" />
+              <path d="M2 9h20" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h1 class="editorial-title text-2xl sm:text-3xl font-semibold tracking-tight text-slateink-900">
+                Spiritual Gem Finder
+              </h1>
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-100 text-gemamber-600 border border-amber-200/80">
+                2026 Workbook
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+              Our Christian Life and Ministry — Digging for Spiritual Gems &amp; Study Insights
+            </p>
+          </div>
+        </div>
+
+        <!-- Saved Notes Drawer Toggle Button -->
+        <div class="flex items-center gap-2 self-start sm:self-center">
+          <button
+            id="openNotesBtn"
+            type="button"
+            class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-paper-100 hover:bg-paper-200/80 active:scale-[0.99] text-slateink-800 text-sm font-medium border border-paper-300/70 transition"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-gemamber-600" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+            </svg>
+            <span>My Meeting Notes</span>
+            <span id="savedCountBadge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full text-xs font-semibold bg-indigojw-700 text-white">
+              0
+            </span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Scrollable Content Area -->
+  <main class="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+    <!-- 1. Weekly Reading Schedule Selector Card -->
+    <section aria-labelledby="schedule-heading" class="bg-white rounded-2xl border border-paper-200 shadow-sm p-4 sm:p-6 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-indigojw-600">
+            Weekly Bible Reading Schedule
+          </span>
+          <h2 id="schedule-heading" class="editorial-title text-xl sm:text-2xl font-semibold text-slateink-900 mt-0.5">
+            Select Week or Scripture Portion
+          </h2>
+        </div>
+        <button
+          id="toggleCustomBtn"
+          type="button"
+          class="self-start sm:self-auto inline-flex items-center gap-1.5 text-xs font-medium text-indigojw-700 hover:text-indigojw-800 bg-indigojw-50 hover:bg-indigojw-100/80 px-3 py-2 rounded-xl transition"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+          </svg>
+          <span>Custom Chapters / Verses</span>
+        </button>
+      </div>
+
+      <!-- Week Dropdown + Quick Nav -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-stretch">
+        <div class="md:col-span-8">
+          <label for="weekSelect" class="sr-only">Choose 2026 Reading Week</label>
+          <div class="relative">
+            <select
+              id="weekSelect"
+              class="w-full appearance-none rounded-xl border border-paper-300 bg-paper-50 hover:bg-white focus:bg-white px-4 py-3 pr-10 text-sm sm:text-base font-medium text-slateink-900 focus:outline-none focus:ring-2 focus:ring-indigojw-600/30 focus:border-indigojw-600 transition cursor-pointer"
+            ></select>
+            <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-slate-500">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="m6 9 6 6 6-6"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="md:col-span-4 flex items-center gap-2">
+          <button
+            id="prevWeekBtn"
+            type="button"
+            title="Previous Week"
+            class="flex-1 py-3 px-3 rounded-xl border border-paper-300 bg-white hover:bg-paper-100 text-slateink-700 text-xs sm:text-sm font-medium transition flex items-center justify-center gap-1"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
+            <span>Prev</span>
+          </button>
+          <button
+            id="currentWeekBtn"
+            type="button"
+            class="flex-1 py-3 px-3 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-gemamber-600 text-xs sm:text-sm font-semibold transition text-center"
+          >
+            This Week
+          </button>
+          <button
+            id="nextWeekBtn"
+            type="button"
+            title="Next Week"
+            class="flex-1 py-3 px-3 rounded-xl border border-paper-300 bg-white hover:bg-paper-100 text-slateink-700 text-xs sm:text-sm font-medium transition flex items-center justify-center gap-1"
+          >
+            <span>Next</span>
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Optional Custom Scripture Range Input Panel -->
+      <div id="customRangePanel" class="hidden pt-2 border-t border-paper-200">
+        <form id="customRangeForm" class="flex flex-col sm:flex-row gap-2.5">
+          <div class="flex-1">
+            <label for="customScriptureInput" class="block text-xs font-medium text-slate-600 mb-1">
+              Enter any Bible book &amp; chapters (e.g., <span class="font-semibold text-slateink-800">Ezekiel 11–12</span> or <span class="font-semibold text-slateink-800">Isaiah 53</span>)
+            </label>
+            <input
+              id="customScriptureInput"
+              type="text"
+              placeholder="e.g., Ezekiel 5–6 or Jeremiah 29:11-14"
+              class="w-full rounded-xl border border-paper-300 bg-paper-50 focus:bg-white px-3.5 py-2.5 text-sm text-slateink-900 focus:outline-none focus:ring-2 focus:ring-indigojw-600/30 focus:border-indigojw-600"
+            />
+          </div>
+          <div class="flex items-end">
+            <button
+              type="submit"
+              class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-indigojw-700 hover:bg-indigojw-800 text-white text-sm font-medium shadow-sm transition"
+            >
+              Load Portion
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Selected Week Summary & Direct JW.org / WOL Quick-Launch Links -->
+      <div class="rounded-xl bg-paper-100/80 border border-paper-200 p-3.5 sm:p-4 flex flex-col gap-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span id="activeReadingBadge" class="text-base sm:text-lg font-bold text-indigojw-800">
+                Ezekiel 5–6
+              </span>
+              <span id="activeDateLabel" class="text-xs sm:text-sm text-slate-600 font-medium">
+                December 14–20, 2026
+              </span>
+              <span id="activeFocusTag" class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium bg-white text-slate-700 border border-paper-300/80">
+                Pure Worship &amp; Jehovah’s Just Judgments
+              </span>
+            </div>
+            <p id="activeWorkbookPrompt" class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+              Workbook Focus: What spiritual gems from this week’s Bible reading would you like to share regarding Jehovah, the field ministry, or something else?
+            </p>
+          </div>
+        </div>
+
+        <!-- Quick Launch Buttons to WOL & JW.org -->
+        <div class="flex flex-wrap items-center gap-2 pt-1">
+          <a
+            id="wolReadingLink"
+            href="https://wol.jw.org/en/wol/s/r1/lp-e?q=Ezekiel+5-6"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-indigojw-50 text-indigojw-700 border border-paper-300 text-xs font-medium shadow-2xs transition"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            <span>Read on WOL</span>
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-3 h-3 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+
+          <a
+            id="jwWorkbookLink"
+            href="https://www.jw.org/en/library/jw-meeting-workbook/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-indigojw-50 text-indigojw-700 border border-paper-300 text-xs font-medium shadow-2xs transition"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            <span>Meeting Workbook (JW.org)</span>
+          </a>
+
+          <a
+            id="jwVideoSearchLink"
+            href="https://www.jw.org/en/search/?q=Ezekiel"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-amber-50 text-gemamber-600 border border-amber-200 text-xs font-medium shadow-2xs transition"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            <span>Related Videos &amp; Study Media</span>
+          </a>
+
+          <a
+            id="wolPureWorshipLink"
+            href="https://wol.jw.org/en/wol/s/r1/lp-e?q=Pure+Worship+Ezekiel+5"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-paper-50 text-slate-700 border border-paper-300 text-xs font-medium shadow-2xs transition"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <span>WOL Publication Search</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Filter Bar & AI Gem Discovery Trigger -->
+    <section class="space-y-3">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <!-- Category Filter Pills -->
+        <div id="categoryFilterBar" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" role="tablist" aria-label="Filter gems by category">
+          <button type="button" data-category="ALL" class="filter-pill active shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigojw-700 text-white shadow-xs transition">
+            All Gems
+          </button>
+          <button type="button" data-category="Workbook Featured" class="filter-pill shrink-0 px-3.5 py-2 rounded-xl text-xs font-medium bg-white text-slate-700 border border-paper-300 hover:bg-paper-100 transition">
+            Workbook Featured
+          </button>
+          <button type="button" data-category="What It Teaches About Jehovah" class="filter-pill shrink-0 px-3.5 py-2 rounded-xl text-xs font-medium bg-white text-slate-700 border border-paper-300 hover:bg-paper-100 transition">
+            About Jehovah
+          </button>
+          <button type="button" data-category="Practical Life Lesson" class="filter-pill shrink-0 px-3.5 py-2 rounded-xl text-xs font-medium bg-white text-slate-700 border border-paper-300 hover:bg-paper-100 transition">
+            Life Lessons
+          </button>
+          <button type="button" data-category="Ministry & Conduct" class="filter-pill shrink-0 px-3.5 py-2 rounded-xl text-xs font-medium bg-white text-slate-700 border border-paper-300 hover:bg-paper-100 transition">
+            Ministry &amp; Conduct
+          </button>
+          <button type="button" data-category="Video & Publication Tie-Ins" class="filter-pill shrink-0 px-3.5 py-2 rounded-xl text-xs font-medium bg-white text-slate-700 border border-paper-300 hover:bg-paper-100 transition">
+            Video &amp; Pub Tie-Ins
+          </button>
+        </div>
+
+        <!-- AI Discover More Gems Button -->
+        <button
+          id="discoverMoreBtn"
+          type="button"
+          class="shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-indigojw-700 to-indigojw-600 hover:from-indigojw-800 hover:to-indigojw-700 active:scale-[0.99] text-white text-xs sm:text-sm font-semibold shadow-sm transition"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/>
+          </svg>
+          <span>Discover More Gems (AI Research)</span>
+        </button>
+      </div>
+
+      <!-- Optional AI Focus Angle Input -->
+      <div class="bg-white rounded-xl border border-paper-200 px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center gap-2">
+        <span class="text-xs font-medium text-slate-500 shrink-0">Optional AI Focus:</span>
+        <input
+          id="aiFocusInput"
+          type="text"
+          placeholder="e.g., lessons for field ministry, Jehovah's mercy, JW Broadcasting video connections..."
+          class="flex-1 text-xs sm:text-sm bg-transparent text-slateink-800 placeholder:text-slate-400 focus:outline-none"
+        />
+      </div>
+    </section>
+
+    <!-- Status / Loading / Toast Notification Banner -->
+    <div id="statusBanner" class="hidden rounded-2xl border p-4 text-sm flex items-center justify-between gap-3"></div>
+
+    <!-- 3. Gems Feed Container -->
+    <section aria-label="Spiritual Gems List" id="gemsContainer" class="space-y-4">
+      <!-- Gem cards injected dynamically -->
+    </section>
+
+    <!-- 4. Personal Study Reflection Box for Current Week -->
+    <section aria-labelledby="weekly-reflection-heading" class="bg-white rounded-2xl border border-paper-200 shadow-sm p-4 sm:p-6 space-y-3">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-gemamber-600">
+            Personal Meeting Preparation
+          </span>
+          <h3 id="weekly-reflection-heading" class="editorial-title text-lg sm:text-xl font-semibold text-slateink-900">
+            My Personal Reflection for <span id="reflectionWeekLabel">Ezekiel 5–6</span>
+          </h3>
+        </div>
+        <span id="autoSaveIndicator" class="text-xs text-slate-400">Saved locally</span>
+      </div>
+      <p class="text-xs text-slate-500">
+        Jot down your own thoughts, cross-references from the Study Bible, or points from the midweek video presentations. Automatically saved on your device.
+      </p>
+      <textarea
+        id="weeklyReflectionTextarea"
+        rows="3"
+        placeholder="Write a personal note or a 30-second comment you plan to raise your hand for..."
+        class="w-full rounded-xl border border-paper-300 bg-paper-50 focus:bg-white p-3.5 text-sm text-slateink-800 leading-relaxed focus:outline-none focus:ring-2 focus:ring-indigojw-600/30 focus:border-indigojw-600 transition"
+      ></textarea>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="w-full border-t border-paper-200 bg-white/70 mt-10">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-5 text-xs text-slate-500 flex flex-col sm:flex-row items-center justify-between gap-2">
+      <p>
+        Designed for personal Bible study alongside <a href="https://www.jw.org" target="_blank" rel="noopener noreferrer" class="text-indigojw-700 font-medium hover:underline">JW.org</a> and the <a href="https://wol.jw.org" target="_blank" rel="noopener noreferrer" class="text-indigojw-700 font-medium hover:underline">Watchtower Online Library (WOL)</a>.
+      </p>
+      <p class="text-slate-400">Always verify references directly in WOL.</p>
+    </div>
+  </footer>
+
+  <!-- Slide-Over Drawer: My Meeting Notes & Starred Gems -->
+  <div id="notesDrawerBackdrop" class="fixed inset-0 bg-slateink-900/40 backdrop-blur-[1px] z-40 hidden transition-opacity"></div>
+  <aside
+    id="notesDrawer"
+    aria-label="My Meeting Notes Drawer"
+    class="fixed top-0 right-0 h-full w-full max-w-md bg-paper-50 border-l border-paper-300 shadow-2xl z-50 transform translate-x-full transition-transform duration-200 ease-out flex flex-col"
+  >
+    <div class="p-4 sm:p-5 bg-white border-b border-paper-200 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <span class="w-8 h-8 rounded-lg bg-amber-100 text-gemamber-600 flex items-center justify-center">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+          </svg>
+        </span>
+        <div>
+          <h2 class="editorial-title text-lg font-semibold text-slateink-900">My Meeting Notes</h2>
+          <p class="text-xs text-slate-500">Starred gems &amp; ready-to-share comments</p>
+        </div>
+      </div>
+      <button
+        id="closeNotesBtn"
+        type="button"
+        aria-label="Close drawer"
+        class="p-2 rounded-xl text-slate-500 hover:text-slateink-900 hover:bg-paper-100 transition"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+
+    <div id="savedGemsList" class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-3">
+      <!-- Saved gems rendered here -->
+    </div>
+
+    <div class="p-4 bg-white border-t border-paper-200 flex items-center justify-between gap-2">
+      <button
+        id="copyAllSavedBtn"
+        type="button"
+        class="flex-1 py-2.5 px-4 rounded-xl bg-indigojw-700 hover:bg-indigojw-800 text-white text-xs sm:text-sm font-semibold transition"
+      >
+        Copy All Starred Comments
+      </button>
+    </div>
+  </aside>
+
+  <script>
+    // =========================================================================
+    // 1. 2026 OUR CHRISTIAN LIFE AND MINISTRY READING SCHEDULE & CURATED GEMS
+    // =========================================================================
+    const SCHEDULE_2026 = [
+      {
+        id: "2026-08-17",
+        dateLabel: "August 17–23, 2026",
+        reading: "Isaiah 52–53",
+        focus: "The Suffering Servant & Jehovah's Saving Power",
+        workbookPrompt: "What does Isaiah 53 teach us about Jehovah's love and Jesus' willingness to suffer on our behalf?",
+        wolBookQuery: "Isaiah 52-53",
+        pubQuery: "Isaiah's Prophecy 2 chapter 15 Isaiah 53",
+        videoQuery: "Isaiah 53 ransom Jesus sacrifice",
+        gems: [
+          {
+            id: "isa53-1",
+            scripture: "Isaiah 53:4, 5",
+            title: "He Carried Our Sicknesses and Pains",
+            category: "Workbook Featured",
+            isFeatured: true,
+            insight: "Jehovah foresaw not only the physical agony of the Messiah but also the emotional weight he would carry for imperfect humans. Jesus' sacrifice covers both inherited sin and the deep emotional wounds caused by this system.",
+            references: [
+              "Isaiah's Prophecy—Light for All Mankind II (ip-2), chap. 15, pars. 11–14",
+              "The Watchtower, w21.04 p. 16 — 'How Jesus’ Sacrifice Helps Us'",
+              "JW.org Video: 'Why Did Jesus Die?' (Bible Teachings Video Series)"
+            ],
+            comment: "Isaiah 53:4, 5 reminds us that Jesus didn't just pay a legal price for sin—he genuinely felt and carried our pains. Knowing how deeply both Jehovah and Jesus care gives us real comfort when dealing with chronic illness or discouragement.",
+            wolQuery: "Isaiah 53:4 5 ip-2"
+          },
+          {
+            id: "isa52-1",
+            scripture: "Isaiah 52:7",
+            title: "How Beautiful Are the Feet of the One Bringing Good News",
+            category: "Ministry & Conduct",
+            isFeatured: false,
+            insight: "To an exile in Babylon, a messenger running across the mountains with news of peace was a thrilling sight. Today, our preaching of God's Kingdom brings lasting peace and spiritual liberation to people weighed down by anxiety.",
+            references: [
+              "Insight on the Scriptures (it-1), 'Feet' & 'Good News'",
+              "JW Broadcasting: Monthly Programs — Reports on Kingdom Preaching"
+            ],
+            comment: "In Isaiah 52:7, Jehovah views the feet of those declaring good news of peace as 'beautiful.' Even if people seem indifferent in our territory, Jehovah treasures every effort we make to carry his message of peace.",
+            wolQuery: "Isaiah 52:7 good news of peace"
+          }
+        ]
+      },
+      {
+        id: "2026-10-12",
+        dateLabel: "October 12–18, 2026",
+        reading: "Jeremiah 29–31",
+        focus: "A Future and a Hope — The New Covenant",
+        workbookPrompt: "How do Jehovah's promises to the exiles in Babylon strengthen our trust in his timing today?",
+        wolBookQuery: "Jeremiah 29-31",
+        pubQuery: "Jeremiah 29:11 future and a hope",
+        videoQuery: "Jeremiah 29:11 hope patience",
+        gems: [
+          {
+            id: "jer29-1",
+            scripture: "Jeremiah 29:11–13",
+            title: "Thoughts of Peace, Not of Calamity",
+            category: "Workbook Featured",
+            isFeatured: true,
+            insight: "Jehovah told the exiles they would remain in Babylon for 70 years—meaning many older ones would not see the return personally, yet Jehovah's purpose was guaranteed. Seeking Jehovah 'with all your heart' sustains us while waiting on his timetable.",
+            references: [
+              "God's Word for Us Through Jeremiah (jr), chap. 9, pars. 15–18",
+              "The Watchtower, w19.01 p. 4 — 'How to Keep Your Joy When Waiting on Jehovah'"
+            ],
+            comment: "Jeremiah 29:11 shows that even when discipline or hardship lasts longer than we wish, Jehovah's thoughts toward his loyal servants are always for peace and a secure future, never calamity.",
+            wolQuery: "Jeremiah 29:11 thoughts of peace"
+          },
+          {
+            id: "jer31-1",
+            scripture: "Jeremiah 31:33, 34",
+            title: "Jehovah Forgives and Remembers Sin No More",
+            category: "What It Teaches About Jehovah",
+            isFeatured: false,
+            insight: "Under the new covenant, Jehovah writes his law on hearts and chooses not to bring forgiven sins back to mind. True divine forgiveness means Jehovah never holds past, repented mistakes against us.",
+            references: [
+              "Draw Close to Jehovah (cl), chap. 26 — 'A God Ready to Forgive'",
+              "JW.org Video: 'Jehovah Will Never Abandon You'"
+            ],
+            comment: "Verse 34 comforts anyone struggling with lingering guilt: when Jehovah forgives, he 'will no longer remember' our sin. We can imitate him by letting go of past offenses in the congregation.",
+            wolQuery: "Jeremiah 31:34 no longer remember their sin"
+          }
+        ]
+      },
+      {
+        id: "2026-11-16",
+        dateLabel: "November 16–22, 2026",
+        reading: "Lamentations 3–5",
+        focus: "Jehovah's Loyal Love Never Ends",
+        workbookPrompt: "What lessons about endurance and hope can we draw from Jeremiah's expressions in Lamentations chapter 3?",
+        wolBookQuery: "Lamentations 3-5",
+        pubQuery: "Lamentations 3:22 23 mercies new every morning",
+        videoQuery: "Lamentations 3 loyal love hope",
+        gems: [
+          {
+            id: "lam3-1",
+            scripture: "Lamentations 3:22–24",
+            title: "His Mercies Are New Every Morning",
+            category: "Workbook Featured",
+            isFeatured: true,
+            insight: "Amid the smoking ruins of Jerusalem, Jeremiah shifted his focus from grief to Jehovah's unfailing loyal love. Saying 'Jehovah is my share' meant that even after losing everything material, his relationship with God remained intact.",
+            references: [
+              "The Watchtower, w11 9/15 p. 8 — 'Jehovah Is My Share'",
+              "JW Broadcasting Original Song: 'Jehovah Is My Share'"
+            ],
+            comment: "In Lamentations 3:22, 23, Jeremiah reminds us that Jehovah's mercies are 'new every morning.' No matter how heavy yesterday felt, each new day brings fresh expressions of Jehovah's loyal love.",
+            wolQuery: "Lamentations 3:22 23 new every morning"
+          }
+        ]
+      },
+      {
+        id: "2026-11-30",
+        dateLabel: "November 30 – December 6, 2026",
+        reading: "Ezekiel 1–2",
+        focus: "Jehovah's Celestial Chariot & Ezekiel's Commission",
+        workbookPrompt: "How does Ezekiel's vision of Jehovah's celestial chariot encourage us in our ministry today?",
+        wolBookQuery: "Ezekiel 1-2",
+        pubQuery: "Pure Worship Ezekiel 1 celestial chariot",
+        videoQuery: "Ezekiel celestial chariot pure worship",
+        gems: [
+          {
+            id: "ezek1-1",
+            scripture: "Ezekiel 1:15–21",
+            title: "Wheels Full of Eyes Moving in Harmony with the Spirit",
+            category: "Workbook Featured",
+            isFeatured: true,
+            insight: "The immense wheels of Jehovah's celestial chariot were full of eyes all around and moved wherever the spirit inclined them without needing to turn. Jehovah's heavenly organization is completely alert, unstoppable, and swift to carry out his will.",
+            references: [
+              "Pure Worship of Jehovah—Restored at Last! (rr), chap. 1, pars. 16–20",
+              "JW.org Video: 'Jehovah's Celestial Chariot Is on the Move!'"
+            ],
+            comment: "Ezekiel 1:18 shows that the chariot's wheels were 'full of eyes all around.' This assures us that Jehovah's organization isn't moving blindly—Jehovah sees every detail of world events and guides his people smoothly.",
+            wolQuery: "Ezekiel 1:18 full of eyes pure worship"
+          },
+          {
+            id: "ezek2-1",
+            scripture: "Ezekiel 2:4–7",
+            title: "Speak My Words Whether They Listen or Refuse",
+            category: "Ministry & Conduct",
+            isFeatured: false,
+            insight: "Jehovah told Ezekiel up front that the people were 'hardhearted' and 'stubborn,' yet Ezekiel's success was measured by his faithful obedience, not by the crowd's reaction.",
+            references: [
+              "Pure Worship of Jehovah—Restored at Last! (rr), chap. 2, pars. 8–12",
+              "Our Christian Life and Ministry—Meeting Workbook"
+            ],
+            comment: "Ezekiel 2:7 helps us stay joyful in unresponsive territories: Jehovah doesn't judge our ministry by how many people listen, but by whether we loyally deliver his message.",
+            wolQuery: "Ezekiel 2:7 whether they listen or refuse"
+          }
+        ]
+      },
+      {
+        id: "2026-12-07",
+        dateLabel: "December 7–13, 2026",
+        reading: "Ezekiel 3–4",
+        focus: "The Watchman's Responsibility & Siege Enactments",
+        workbookPrompt: "What does Jehovah's appointment of Ezekiel as a watchman teach us about warning people today?",
+        wolBookQuery: "Ezekiel 3-4",
+        pubQuery: "Pure Worship Ezekiel 3 watchman",
+        videoQuery: "Ezekiel watchman bloodguilt ministry",
+        gems: [
+          {
+            id: "ezek3-1",
+            scripture: "Ezekiel 3:1–3",
+            title: "The Scroll That Tasted as Sweet as Honey",
+            category: "Workbook Featured",
+            isFeatured: true,
+            insight: "Although the scroll contained 'dirges and mourning and wailing,' it tasted as sweet as honey to Ezekiel because he deeply appreciated the privilege of representing Jehovah and digesting God's thoughts.",
+            references: [
+              "Pure Worship of Jehovah—Restored at Last! (rr), chap. 2, pars. 13–15",
+              "The Watchtower, w10 7/15 p. 27"
+            ],
+            comment: "Even though the scroll held a serious judgment message, Ezekiel 3:3 says it tasted 'as sweet as honey' because Ezekiel loved being Jehovah's spokesman. When we meditate deeply on God's Word, even challenging truths become sweet to share.",
+            wolQuery: "Ezekiel 3:3 sweet as honey pure worship"
+          },
+          {
+            id: "ezek3-2",
+            scripture: "Ezekiel 3:17–19",
+            title: "Sounding the Warning as a Faithful Watchman",
+            category: "Ministry & Conduct",
+            isFeatured: false,
+            insight: "A watchman could not control how citizens reacted to the trumpet blast, but he bore personal responsibility to sound it clearly. Sharing the Kingdom warning protects both our neighbors and our own clean conscience before Jehovah.",
+            references: [
+              "Pure Worship of Jehovah—Restored at Last! (rr), chap. 11, pars. 5–9",
+              "JW.org Video: 'Preaching with Urgency in the Last Days'"
+            ],
+            comment: "Ezekiel 3:18, 19 shows that sounding the warning is an act of love. When we earnestly share the Bible's message in our ministry, we remain free from bloodguilt and give honesthearted ones a chance to live.",
+            wolQuery: "Ezekiel 3:17 19 watchman"
+          },
+          {
+            id: "ezek4-1",
+            scripture: "Ezekiel 4:1–6",
+            title: "Object Lessons That Captured Attention",
+            category: "Practical Life Lesson",
+            isFeatured: false,
+            insight: "Ezekiel acted out the coming siege using a brick, an iron griddle, and measured rations. Jehovah uses vivid, visual illustrations to reach hearts when words alone are ignored.",
+            references: [
+              "Pure Worship of Jehovah—Restored at Last! (rr), chap. 6, pars. 2–5"
+            ],
+            comment: "In Ezekiel chapter 4, Jehovah had Ezekiel use simple everyday objects—like a brick and an iron pan—to teach powerful truths. This reminds us how effective simple, relatable illustrations are when teaching Bible students.",
+            wolQuery: "Ezekiel 4:1 3 brick iron griddle"
+          }
+        ]
+      },
+      {
+        id: "2026-12-14",
+        dateLabel: "December 14–20, 2026",
+        isCurrentDefault: true,
+        reading: "Ezekiel 5–6",
+        focus: "Exact Judgment, Jehovah's Feelings & Pure Worship",
+        workbookPrompt: "What spiritual gems from this week's Bible reading (Ezekiel 5–6) would you like to share regarding Jehovah, the field ministry, or something else?",
+        wolBookQuery: "Ezekiel 5-6",
+        pubQuery: "Pure Worship chapter 6 Ezekiel 5 Ezekiel 6",
+        videoQuery: "Pure Worship Ezekiel Jehovah feelings",
+        gems: [
+          {
+            id: "ezek5-1",
+            scripture: "Ezekiel 5:1, 2",
+            title: "Weighing the Hair on Scales — Jehovah’s Exact, Fair Judgment",
+            category: "Workbook Featured",
+            isFeatured: true,
+            insight: "Jehovah instructed Ezekiel to shave his head and beard with a sharp sword and carefully weigh and divide the hair on a pair of scales into thirds. This vivid enactment proved that Jehovah’s judgment on Jerusalem was never an impulsive outburst of anger—it was measured, impartial, and completely thorough.",
+            references: [
+              "Pure Worship of Jehovah—Restored at Last! (rr), chap. 6, par. 6",
+              "Insight on the Scriptures (it-1), 'Beard' & 'Scales'",
+              "JW.org Study Bible — Ezekiel 5:1, 2 Study Notes"
+            ],
+            comment: "In Ezekiel 5:1, 2, Jehovah had Ezekiel weigh his shaved hair on scales before dividing it into thirds. This shows that Jehovah’s judgments are never rash or out of control—every execution of justice is carefully weighed, fair, and exact.",
+            wolQuery: "Ezekiel 5:1 2 scales pure worship"
+          },
+          {
+            id: "ezek5-2",
+            scripture: "Ezekiel 5:3, 4",
+            title: "A Few Strands Wrapped in the Garment — Preserving a Faithful Remnant",
+            category: "What It Teaches About Jehovah",
+            isFeatured: false,
+            insight: "Even though the vast majority of the hair was burned, struck with a sword, or scattered to the wind, Ezekiel carefully wrapped a small number of strands in the folds of his garment. Amid severe discipline, Jehovah always identifies and preserves obedient, faithful individuals.",
+            references: [
+              "Pure Worship of Jehovah—Restored at Last! (rr), chap. 6, pars. 7–8",
+              "The Watchtower, w07 7/1 p. 11 — 'Highlights From the Book of Ezekiel—I'"
+            ],
+            comment: "Ezekiel 5:3 mentions wrapping just a few strands of hair in the folds of his garment. Even when executing judgment on a rebellious nation, Jehovah never sweeps away the righteous with the wicked—he carefully protects his loyal remnant.",
+            wolQuery: "Ezekiel 5:3 folds of your garment"
+          },
+          {
+            id: "ezek5-3",
+            scripture: "Ezekiel 5:5–7",
+            title: "Set in the Center of the Nations — Spiritual Privilege Brings Responsibility",
+            category: "Ministry & Conduct",
+            isFeatured: false,
+            insight: "Jehovah placed Jerusalem 'in the center of the nations' so she could serve as a beacon of pure worship to surrounding peoples. Instead, she rebelled worse than the nations around her. As Jehovah’s Witnesses today, our privilege of bearing God’s name calls for conduct that shines brightly before observers.",
+            references: [
+              "Pure Worship of Jehovah—Restored at Last! (rr), chap. 6, pars. 9–11",
+              "JW.org Video: 'Let Your Light Shine' (Our Christian Life and Ministry)"
+            ],
+            comment: "In Ezekiel 5:5–7, Jerusalem was placed 'in the center of the nations' to be a spiritual light, yet she adopted their bad standards. Today, neighbors and coworkers watch how we live, reminding us to uphold Jehovah’s standards wherever we are.",
+            wolQuery: "Ezekiel 5:5 center of the nations"
+          },
+          {
+            id: "ezek6-1",
+            scripture: "Ezekiel 6:8–10",
+            title: "Jehovah Is Deeply 'Hurt' by Unfaithfulness — God Has Tender Feelings",
+            category: "Practical Life Lesson",
+            isFeatured: false,
+            insight: "Jehovah describes how he felt 'hurt by their adulterous heart that turned away from me and by their eyes that lust after their disgusting idols.' Far from being a cold, unfeeling Sovereign, Jehovah experiences genuine emotional pain when his servants stray—and genuine joy when we choose loyalty.",
+            references: [
+              "The Watchtower, w20.09 p. 20 — 'Make Jehovah's Heart Glad'",
+              "Pure Worship of Jehovah—Restored at Last! (rr), chap. 6, par. 14",
+              "JW Broadcasting: 'Jehovah Cares About Your Feelings'"
+            ],
+            comment: "Ezekiel 6:9 touches the heart because Jehovah says he was 'hurt' when his people turned away to idols. Remembering that our daily choices directly affect Jehovah’s feelings gives us the strongest motive to stay loyal and avoid anything displeasing to him.",
+            wolQuery: "Ezekiel 6:9 hurt by their adulterous heart"
+          },
+          {
+            id: "ezek6-2",
+            scripture: "Ezekiel 6:13, 14",
+            title: "“They Will Have to Know That I Am Jehovah” — The Ultimate Purpose",
+            category: "Video & Publication Tie-Ins",
+            isFeatured: false,
+            insight: "Occurring over 60 times in Ezekiel, the declaration 'They will have to know that I am Jehovah' highlights the central theme of the entire book: the sanctification of Jehovah’s great name and the vindication of his rightful sovereignty over all false worship.",
+            references: [
+              "Pure Worship of Jehovah—Restored at Last! (rr), chap. 1, par. 22 & chap. 6, par. 15",
+              "JW.org Video: 'Introduction to Ezekiel' (Bible Books Overview)"
+            ],
+            comment: "Ezekiel 6:13, 14 repeats the key theme found throughout Ezekiel: 'They will have to know that I am Jehovah.' Every prophecy and act of discipline ultimately serves to clear Jehovah’s name of reproach and establish pure worship forever.",
+            wolQuery: "Ezekiel 6:14 know that I am Jehovah"
+          }
+        ]
+      },
+      {
+        id: "2026-12-21",
+        dateLabel: "December 21–27, 2026",
+        reading: "Ezekiel 7–8",
+        focus: "The End Has Come & Abominations Inside the Temple",
+        workbookPrompt: "How do Ezekiel chapters 7 and 8 warn us against materialism and secret spiritual compromise?",
+        wolBookQuery: "Ezekiel 7-8",
+        pubQuery: "Pure Worship chapter 5 Ezekiel 8 temple abominations",
+        videoQuery: "Ezekiel 7:19 silver gold materialism",
+        gems: [
+          {
+            id: "ezek7-1",
+            scripture: "Ezekiel 7:19",
+            title: "Silver and Gold Will Not Save Them in the Day of Jehovah’s Fury",
+            category: "Workbook Featured",
+            isFeatured: true,
+            insight: "When the Babylonians besieged Jerusalem, wealth could not buy food or protection—inhabitants threw their silver into the streets like an abhorrent thing. This directly parallels the coming great tribulation, motivating us to store up spiritual treasures now.",
+            references: [
+              "Pure Worship of Jehovah—Restored at Last! (rr), chap. 6, par. 12",
+              "The Watchtower, w17.07 p. 9 — 'Seek the True Riches'",
+              "JW.org Video: 'Why We Must Seek First the Kingdom'"
+            ],
+            comment: "Ezekiel 7:19 warns that neither silver nor gold will be able to deliver people in the day of Jehovah’s fury. Focusing on our relationship with Jehovah rather than material accumulation is the only lasting security.",
+            wolQuery: "Ezekiel 7:19 silver into the streets"
+          },
+          {
+            id: "ezek8-1",
+            scripture: "Ezekiel 8:12",
+            title: "“Jehovah Does Not See Us” — The Danger of Secret Double Lives",
+            category: "Practical Life Lesson",
+            isFeatured: false,
+            insight: "In vision, Ezekiel saw 70 elders offering incense to idols in the dark, reasoning that 'Jehovah does not see us; Jehovah has left the land.' Nothing is ever hidden from Jehovah's eyes, and integrity means serving him wholeheartedly even in private.",
+            references: [
+              "Pure Worship of Jehovah—Restored at Last! (rr), chap. 5, pars. 11–14",
+              "JW.org Video: 'Jehovah Sees Everything' (Become Jehovah's Friend / Youth Series)"
+            ],
+            comment: "In Ezekiel 8:12, the elders falsely reasoned in the dark, 'Jehovah does not see us.' Remembering that Jehovah sees everything—not out of fear, but out of love—protects us from secret compromises on our devices or in private.",
+            wolQuery: "Ezekiel 8:12 Jehovah does not see us"
+          }
+        ]
+      },
+      {
+        id: "2026-12-28",
+        dateLabel: "December 28, 2026 – January 3, 2027",
+        reading: "Ezekiel 9–10",
+        focus: "Marking for Survival & Jehovah's Glory Leaves the Temple",
+        workbookPrompt: "What must we do today to receive the symbolic mark for survival described in Ezekiel chapter 9?",
+        wolBookQuery: "Ezekiel 9-10",
+        pubQuery: "Pure Worship chapter 16 marking for survival Ezekiel 9",
+        videoQuery: "Ezekiel 9 marking for survival pure worship",
+        gems: [
+          {
+            id: "ezek9-1",
+            scripture: "Ezekiel 9:4",
+            title: "Sighing and Groaning Over Detestable Things — Marked for Survival",
+            category: "Workbook Featured",
+            isFeatured: true,
+            insight: "Only those who were genuinely 'sighing and groaning' over the wickedness and apostasy in Jerusalem received the protective mark on their foreheads. Today, Jesus Christ marks those who grieve over world wickedness and respond wholeheartedly to the Kingdom message.",
+            references: [
+              "Pure Worship of Jehovah—Restored at Last! (rr), chap. 16, pars. 12–17",
+              "The Watchtower, w16.06 p. 16 — 'Questions From Readers: Who Is the Man With the Secretary's Inkhorn?'"
+            ],
+            comment: "Ezekiel 9:4 shows that surviving Jehovah’s judgment requires more than outward routine—we must genuinely 'sigh and groan' over wickedness and keep ourselves separate from the world's corrupted attitudes.",
+            wolQuery: "Ezekiel 9:4 sighing and groaning pure worship"
+          },
+          {
+            id: "ezek10-1",
+            scripture: "Ezekiel 10:18, 19",
+            title: "Jehovah’s Glory Departed Gradually from the Defiled Temple",
+            category: "What It Teaches About Jehovah",
+            isFeatured: false,
+            insight: "Jehovah's glory did not abandon Jerusalem abruptly; it moved in stages from the sanctuary to the threshold, then to the east gate, giving repeated opportunities for repentance before finally departing. Jehovah is remarkably patient and reluctant to withdraw his blessing.",
+            references: [
+              "Pure Worship of Jehovah—Restored at Last! (rr), chap. 5, pars. 18–20"
+            ],
+            comment: "In Ezekiel 10:18, 19, Jehovah’s glory withdrew from the temple step by step rather than all at once. This illustrates Jehovah’s immense patience—he gives people ample time to repent before executing judgment.",
+            wolQuery: "Ezekiel 10:18 19 glory of Jehovah departed"
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE & LOCAL STORAGE HELPERS
+    // =========================================================================
+    const STORAGE_KEYS = {
+      STARRED: "jw_gem_finder_starred_v1",
+      REFLECTIONS: "jw_gem_finder_reflections_v1",
+      AI_CACHE: "jw_gem_finder_ai_cache_v1"
+    };
+
+    let state = {
+      selectedWeekId: "2026-12-14", // Default: Dec 14-20, 2026 (Ezekiel 5-6)
+      customWeek: null, // Used if user enters custom scripture range
+      activeCategory: "ALL",
+      starredGems: loadJson(STORAGE_KEYS.STARRED, []),
+      reflections: loadJson(STORAGE_KEYS.REFLECTIONS, {}),
+      aiGeneratedByWeek: loadJson(STORAGE_KEYS.AI_CACHE, {}),
+      isGenerating: false
+    };
+
+    function loadJson(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function saveJson(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (e) {
+        // Ignore storage quota errors gracefully
+      }
+    }
+
+    function getActiveWeekObj() {
+      if (state.customWeek) return state.customWeek;
+      return SCHEDULE_2026.find(w => w.id === state.selectedWeekId) || SCHEDULE_2026.find(w => w.isCurrentDefault);
+    }
+
+    function getAllGemsForCurrentWeek() {
+      const week = getActiveWeekObj();
+      const baseGems = week.gems || [];
+      const aiGems = state.aiGeneratedByWeek[week.id] || [];
+      return [...baseGems, ...aiGems];
+    }
+
+    // =========================================================================
+    // 3. DOM ELEMENT REFERENCES
+    // =========================================================================
+    const weekSelect = document.getElementById("weekSelect");
+    const prevWeekBtn = document.getElementById("prevWeekBtn");
+    const currentWeekBtn = document.getElementById("currentWeekBtn");
+    const nextWeekBtn = document.getElementById("nextWeekBtn");
+    const toggleCustomBtn = document.getElementById("toggleCustomBtn");
+    const customRangePanel = document.getElementById("customRangePanel");
+    const customRangeForm = document.getElementById("customRangeForm");
+    const customScriptureInput = document.getElementById("customScriptureInput");
+
+    const activeReadingBadge = document.getElementById("activeReadingBadge");
+    const activeDateLabel = document.getElementById("activeDateLabel");
+    const activeFocusTag = document.getElementById("activeFocusTag");
+    const activeWorkbookPrompt = document.getElementById("activeWorkbookPrompt");
+    const wolReadingLink = document.getElementById("wolReadingLink");
+    const jwWorkbookLink = document.getElementById("jwWorkbookLink");
+    const jwVideoSearchLink = document.getElementById("jwVideoSearchLink");
+    const wolPureWorshipLink = document.getElementById("wolPureWorshipLink");
+
+    const categoryFilterBar = document.getElementById("categoryFilterBar");
+    const discoverMoreBtn = document.getElementById("discoverMoreBtn");
+    const aiFocusInput = document.getElementById("aiFocusInput");
+    const statusBanner = document.getElementById("statusBanner");
+    const gemsContainer = document.getElementById("gemsContainer");
+
+    const reflectionWeekLabel = document.getElementById("reflectionWeekLabel");
+    const weeklyReflectionTextarea = document.getElementById("weeklyReflectionTextarea");
+    const autoSaveIndicator = document.getElementById("autoSaveIndicator");
+
+    const openNotesBtn = document.getElementById("openNotesBtn");
+    const closeNotesBtn = document.getElementById("closeNotesBtn");
+    const notesDrawer = document.getElementById("notesDrawer");
+    const notesDrawerBackdrop = document.getElementById("notesDrawerBackdrop");
+    const savedGemsList = document.getElementById("savedGemsList");
+    const savedCountBadge = document.getElementById("savedCountBadge");
+    const copyAllSavedBtn = document.getElementById("copyAllSavedBtn");
+
+    // =========================================================================
+    // 4. INITIALIZATION & SCHEDULE RENDERING
+    // =========================================================================
+    function populateWeekDropdown() {
+      weekSelect.innerHTML = "";
+      SCHEDULE_2026.forEach(week => {
+        const option = document.createElement("option");
+        option.value = week.id;
+        const currentTag = week.isCurrentDefault ? " ★ Current Week" : "";
+        option.textContent = `${week.dateLabel} — ${week.reading}${currentTag}`;
+        if (!state.customWeek && week.id === state.selectedWeekId) {
+          option.selected = true;
+        }
+        weekSelect.appendChild(option);
+      });
+
+      if (state.customWeek) {
+        const customOpt = document.createElement("option");
+        customOpt.value = state.customWeek.id;
+        customOpt.textContent = `Custom Study — ${state.customWeek.reading}`;
+        customOpt.selected = true;
+        weekSelect.appendChild(customOpt);
+      }
+    }
+
+    function renderWeekHeader() {
+      const week = getActiveWeekObj();
+      activeReadingBadge.textContent = week.reading;
+      activeDateLabel.textContent = week.dateLabel;
+      activeFocusTag.textContent = week.focus;
+      activeWorkbookPrompt.textContent = week.workbookPrompt;
+      reflectionWeekLabel.textContent = week.reading;
+
+      // Update external WOL & JW.org research links dynamically
+      const encodedReading = encodeURIComponent(week.wolBookQuery || week.reading);
+      const encodedPub = encodeURIComponent(week.pubQuery || week.reading);
+      const encodedVid = encodeURIComponent(week.videoQuery || week.reading);
+
+      wolReadingLink.href = `https://wol.jw.org/en/wol/s/r1/lp-e?q=${encodedReading}`;
+      jwWorkbookLink.href = `https://www.jw.org/en/library/jw-meeting-workbook/`;
+      jwVideoSearchLink.href = `https://www.jw.org/en/search/?q=${encodedVid}`;
+      wolPureWorshipLink.href = `https://wol.jw.org/en/wol/s/r1/lp-e?q=${encodedPub}`;
+
+      // Load saved personal reflection for this week
+      weeklyReflectionTextarea.value = state.reflections[week.id] || "";
+    }
+
+    // =========================================================================
+    // 5. RENDERING SPIRITUAL GEM CARDS
+    // =========================================================================
+    function escapeHtml(str) {
+      if (!str) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function getCategoryBadgeClasses(category) {
+      switch (category) {
+        case "Workbook Featured":
+          return "bg-amber-100 text-gemamber-600 border-amber-300/80";
+        case "What It Teaches About Jehovah":
+          return "bg-indigojw-50 text-indigojw-700 border-indigojw-100";
+        case "Practical Life Lesson":
+          return "bg-emerald-50 text-emerald-700 border-emerald-200";
+        case "Ministry & Conduct":
+          return "bg-sky-50 text-sky-700 border-sky-200";
+        case "Video & Publication Tie-Ins":
+          return "bg-purple-50 text-purple-700 border-purple-200";
+        default:
+          return "bg-paper-100 text-slate-700 border-paper-300";
+      }
+    }
+
+    function isGemStarred(gemId) {
+      return state.starredGems.some(item => item.id === gemId);
+    }
+
+    function renderGems() {
+      const allGems = getAllGemsForCurrentWeek();
+      const filteredGems = state.activeCategory === "ALL"
+        ? allGems
+        : allGems.filter(g => g.category === state.activeCategory);
+
+      if (filteredGems.length === 0) {
+        gemsContainer.innerHTML = `
+          <div class="bg-white rounded-2xl border border-paper-200 p-8 text-center space-y-3">
+            <div class="w-12 h-12 rounded-2xl bg-paper-100 text-slate-400 flex items-center justify-center mx-auto">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12l4 6-10 13L2 9Z"/><path d="M2 9h20"/></svg>
+            </div>
+            <h3 class="editorial-title text-lg font-semibold text-slateink-900">
+              ${allGems.length === 0 ? "Ready to Uncover Spiritual Gems" : "No Gems in This Filter Yet"}
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-500 max-w-md mx-auto">
+              ${allGems.length === 0
+                ? "Click 'Discover More Gems (AI Research)' above to generate structured meeting gems, JW.org study connections, and concise comments for this reading portion."
+                : "Try selecting 'All Gems' or click 'Discover More Gems (AI Research)' to uncover additional points in this category."}
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      gemsContainer.innerHTML = filteredGems.map(gem => {
+        const starred = isGemStarred(gem.id);
+        const badgeClasses = getCategoryBadgeClasses(gem.category);
+        const wolHref = `https://wol.jw.org/en/wol/s/r1/lp-e?q=${encodeURIComponent(gem.wolQuery || gem.scripture)}`;
+        const refsList = Array.isArray(gem.references) ? gem.references : [];
+
+        return `
+          <article class="bg-white rounded-2xl border ${gem.isFeatured ? 'border-amber-300/90 ring-1 ring-amber-200/50' : 'border-paper-200'} shadow-sm p-4 sm:p-6 space-y-4 transition hover:border-paper-300">
+            <!-- Top Row: Scripture, Category Pill & Star Button -->
+            <div class="flex items-start justify-between gap-3">
+              <div class="space-y-1.5">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold bg-indigojw-700 text-white tracking-wide">
+                    ${escapeHtml(gem.scripture)}
+                  </span>
+                  <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-medium border ${badgeClasses}">
+                    ${escapeHtml(gem.category)}
+                  </span>
+                  ${gem.isAiGenerated ? `
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-medium bg-paper-100 text-slate-600 border border-paper-300">
+                      AI Research
+                    </span>
+                  ` : ""}
+                </div>
+                <h3 class="editorial-title text-lg sm:text-xl font-semibold text-slateink-900 leading-snug pt-0.5">
+                  ${escapeHtml(gem.title)}
+                </h3>
+              </div>
+
+              <!-- Star / Save Gem Button -->
+              <button
+                type="button"
+                onclick="toggleStarGem('${escapeHtml(gem.id)}')"
+                aria-label="${starred ? 'Remove from My Meeting Notes' : 'Save to My Meeting Notes'}"
+                title="${starred ? 'Saved in My Meeting Notes' : 'Star for Meeting Notes'}"
+                class="p-2.5 rounded-xl border ${starred ? 'bg-amber-50 border-amber-300 text-gemamber-600' : 'bg-paper-50 border-paper-200 text-slate-400 hover:text-gemamber-600 hover:bg-amber-50/60'} transition shrink-0"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="${starred ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                </svg>
+              </button>
+            </div>
+
+            <!-- Core Spiritual Insight -->
+            <p class="text-sm sm:text-[15px] text-slateink-700 leading-relaxed">
+              ${escapeHtml(gem.insight)}
+            </p>
+
+            <!-- Ready-to-Share 30-Second Congregation Comment Box -->
+            <div class="rounded-xl bg-paper-50 border border-paper-200 p-3.5 sm:p-4 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-indigojw-600 flex items-center gap-1.5">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                  Concise Meeting Comment (~30 sec)
+                </span>
+                <button
+                  type="button"
+                  onclick="copyCommentText('${escapeHtml(gem.id)}', this)"
+                  class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white hover:bg-indigojw-50 active:scale-[0.98] text-indigojw-700 border border-paper-300 text-xs font-medium transition"
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  <span>Copy Comment</span>
+                </button>
+              </div>
+              <p class="text-xs sm:text-sm text-slateink-800 italic leading-relaxed">
+                “${escapeHtml(gem.comment)}”
+              </p>
+            </div>
+
+            <!-- Watchtower Online Library & JW.org Video References -->
+            <div class="pt-1 border-t border-paper-200/80 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+              <div class="space-y-1">
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                  WOL Publications &amp; JW.org Media Connections
+                </span>
+                <ul class="space-y-1">
+                  ${refsList.map(ref => `
+                    <li class="text-xs text-slate-600 flex items-start gap-1.5">
+                      <span class="text-gemamber-600 font-bold mt-0.5">•</span>
+                      <span>${escapeHtml(ref)}</span>
+                    </li>
+                  `).join("")}
+                </ul>
+              </div>
+
+              <a
+                href="${wolHref}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="self-start sm:self-end shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-paper-100 hover:bg-indigojw-50 text-indigojw-700 text-xs font-semibold border border-paper-300/80 transition"
+              >
+                <span>Verify on WOL</span>
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              </a>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    // =========================================================================
+    // 6. CLIPBOARD & STARRED NOTES DRAWER LOGIC
+    // =========================================================================
+    function copyStringFallback(text) {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.focus();
+      textarea.select();
+      try {
+        document.execCommand("copy");
+      } catch (err) {
+        // Fallback silent
+      }
+      document.body.removeChild(textarea);
+    }
+
+    window.copyCommentText = function(gemId, btnElement) {
+      const allGems = [
+        ...getAllGemsForCurrentWeek(),
+        ...state.starredGems
+      ];
+      const gem = allGems.find(g => g.id === gemId);
+      if (!gem) return;
+
+      const formatted = `${gem.scripture} — ${gem.comment}`;
+      copyStringFallback(formatted);
+
+      if (btnElement) {
+        const originalHtml = btnElement.innerHTML;
+        btnElement.innerHTML = `<span class="text-emerald-700 font-semibold">Copied!</span>`;
+        setTimeout(() => {
+          btnElement.innerHTML = originalHtml;
+        }, 1600);
+      }
+    };
+
+    window.toggleStarGem = function(gemId) {
+      const existingIndex = state.starredGems.findIndex(g => g.id === gemId);
+      if (existingIndex >= 0) {
+        state.starredGems.splice(existingIndex, 1);
+      } else {
+        const week = getActiveWeekObj();
+        const gem = getAllGemsForCurrentWeek().find(g => g.id === gemId);
+        if (gem) {
+          state.starredGems.unshift({
+            ...gem,
+            weekLabel: `${week.dateLabel} (${week.reading})`
+          });
+        }
+      }
+      saveJson(STORAGE_KEYS.STARRED, state.starredGems);
+      updateSavedDrawerUI();
+      renderGems();
+    };
+
+    function updateSavedDrawerUI() {
+      savedCountBadge.textContent = state.starredGems.length;
+
+      if (state.starredGems.length === 0) {
+        savedGemsList.innerHTML = `
+          <div class="rounded-2xl border border-dashed border-paper-300 bg-white p-6 text-center space-y-2 mt-4">
+            <p class="editorial-title text-base font-semibold text-slateink-800">No Starred Gems Yet</p>
+            <p class="text-xs text-slate-500 leading-relaxed">
+              Tap the star icon on any spiritual gem card to keep it handy for the midweek Our Christian Life and Ministry meeting.
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      savedGemsList.innerHTML = state.starredGems.map(gem => `
+        <div class="bg-white rounded-xl border border-paper-200 p-3.5 space-y-2 shadow-2xs">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="text-[11px] font-medium text-slate-400 block">${escapeHtml(gem.weekLabel || "")}</span>
+              <span class="text-xs font-bold text-indigojw-700">${escapeHtml(gem.scripture)}</span>
+              <h4 class="text-sm font-semibold text-slateink-900">${escapeHtml(gem.title)}</h4>
+            </div>
+            <button
+              type="button"
+              onclick="toggleStarGem('${escapeHtml(gem.id)}')"
+              title="Remove"
+              class="text-slate-400 hover:text-rose-600 p-1 rounded-lg transition"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            </button>
+          </div>
+          <p class="text-xs text-slateink-700 italic bg-paper-50 p-2.5 rounded-lg border border-paper-200">
+            “${escapeHtml(gem.comment)}”
+          </p>
+          <div class="flex items-center justify-between pt-1">
+            <a
+              href="https://wol.jw.org/en/wol/s/r1/lp-e?q=${encodeURIComponent(gem.wolQuery || gem.scripture)}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-[11px] font-medium text-indigojw-700 hover:underline"
+            >
+              Open in WOL →
+            </a>
+            <button
+              type="button"
+              onclick="copyCommentText('${escapeHtml(gem.id)}', this)"
+              class="text-[11px] font-semibold text-gemamber-600 hover:underline"
+            >
+              Copy Comment
+            </button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function openDrawer() {
+      notesDrawerBackdrop.classList.remove("hidden");
+      notesDrawer.classList.remove("translate-x-full");
+    }
+
+    function closeDrawer() {
+      notesDrawer.classList.add("translate-x-full");
+      notesDrawerBackdrop.classList.add("hidden");
+    }
+
+    // =========================================================================
+    // 7. GEMINI API INTEGRATION (STRUCTURED SPIRITUAL GEMS DISCOVERY)
+    // =========================================================================
+    function showBanner(type, message) {
+      statusBanner.classList.remove("hidden", "bg-indigojw-50", "border-indigojw-200", "text-indigojw-800", "bg-rose-50", "border-rose-200", "text-rose-800", "bg-emerald-50", "border-emerald-200", "text-emerald-800");
+      if (type === "loading") {
+        statusBanner.classList.add("bg-indigojw-50", "border-indigojw-200", "text-indigojw-800");
+      } else if (type === "error") {
+        statusBanner.classList.add("bg-rose-50", "border-rose-200", "text-rose-800");
+      } else {
+        statusBanner.classList.add("bg-emerald-50", "border-emerald-200", "text-emerald-800");
+      }
+      statusBanner.innerHTML = message;
+    }
+
+    function hideBanner() {
+      statusBanner.classList.add("hidden");
+    }
+
+    async function fetchWithBackoff(url, options, maxRetries = 4) {
+      let delay = 1000;
+      for (let attempt = 0; attempt <= maxRetries; attempt++) {
+        try {
+          const response = await fetch(url, options);
+          if (response.ok) {
+            return await response.json();
+          }
+          if (response.status === 429 || response.status >= 500) {
+            if (attempt < maxRetries) {
+              await new Promise(res => setTimeout(res, delay));
+              delay *= 2;
+              continue;
+            }
+          }
+          throw new Error(`HTTP ${response.status}`);
+        } catch (err) {
+          if (attempt === maxRetries) throw err;
+          await new Promise(res => setTimeout(res, delay));
+          delay *= 2;
+        }
+      }
+    }
+
+    async function discoverMoreGemsWithGemini() {
+      if (state.isGenerating) return;
+      state.isGenerating = true;
+      discoverMoreBtn.disabled = true;
+      discoverMoreBtn.classList.add("opacity-70", "cursor-not-allowed");
+
+      const week = getActiveWeekObj();
+      const existingGems = getAllGemsForCurrentWeek();
+      const existingScriptures = existingGems.map(g => g.scripture).join(", ");
+      const focusAngle = aiFocusInput.value.trim();
+
+      showBanner(
+        "loading",
+        `<div class="flex items-center gap-2.5 animate-pulse-subtle">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-indigojw-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
+          <span>Researching <strong>${escapeHtml(week.reading)}</strong> across Watchtower Online Library themes and JW.org study points...</span>
+        </div>`
+      );
+
+      const systemPrompt = `You are a reverent, accurate Bible study assistant helping one of Jehovah's Witnesses prepare for the "Digging for Spiritual Gems" part of the midweek Our Christian Life and Ministry meeting.
+Strict Guidelines:
+1. Base all theological explanations, terminology, and lessons strictly on the New World Translation of the Holy Scriptures and publications on jw.org and Watchtower Online Library (wol.jw.org), such as "Pure Worship of Jehovah—Restored at Last!" (rr), "Insight on the Scriptures" (it), "The Watchtower" (w), "Isaiah's Prophecy" (ip), "Jeremiah" (jr), Study Bible notes, and JW Broadcasting / JW.org videos.
+2. Never speculate beyond established Watchtower publications or use non-JW theological terms (e.g., use "Jehovah", "congregation", "field ministry", "pure worship", "loyal love", "sovereignty", "Kingdom").
+3. Draft concise, warm, natural first-person meeting comments (around 30 seconds spoken, 2–3 sentences) suitable for raising one's hand in the congregation.
+4. Provide accurate, realistic Watchtower publication / JW.org video connections and a concise search query string for wol.jw.org.`;
+
+      const userQuery = `Generate 3 distinct, insightful Spiritual Gems for the weekly Bible reading portion: "${week.reading}" (${week.dateLabel}).
+${existingScriptures ? `Avoid duplicating verses already covered (${existingScriptures})—find fresh verses or deeper facets within ${week.reading}.` : ""}
+${focusAngle ? `User requested special focus: "${focusAngle}".` : "Include a balanced mix of what the passage teaches about Jehovah's personality, practical Christian living, ministry applications, and JW.org video/publication connections."}
+Assign each gem one of these exact categories:
+- "What It Teaches About Jehovah"
+- "Practical Life Lesson"
+- "Ministry & Conduct"
+- "Video & Publication Tie-Ins"`;
+
+      const apiKey = "";
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+      const payload = {
+        contents: [{ parts: [{ text: userQuery }] }],
+        systemInstruction: {
+          parts: [{ text: systemPrompt }]
+        },
+        generationConfig: {
+          responseMimeType: "application/json",
+          responseSchema: {
+            type: "ARRAY",
+            items: {
+              type: "OBJECT",
+              properties: {
+                scripture: { type: "STRING" },
+                title: { type: "STRING" },
+                category: {
+                  type: "STRING",
+                  enum: [
+                    "What It Teaches About Jehovah",
+                    "Practical Life Lesson",
+                    "Ministry & Conduct",
+                    "Video & Publication Tie-Ins"
+                  ]
+                },
+                insight: { type: "STRING" },
+                references: {
+                  type: "ARRAY",
+                  items: { type: "STRING" }
+                },
+                comment: { type: "STRING" },
+                wolQuery: { type: "STRING" }
+              },
+              required: ["scripture", "title", "category", "insight", "references", "comment", "wolQuery"],
+              propertyOrdering: ["scripture", "title", "category", "insight", "references", "comment", "wolQuery"]
+            }
+          }
+        }
+      };
+
+      try {
+        const result = await fetchWithBackoff(apiUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+
+        const rawText = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (!rawText) throw new Error("Empty response from Gemini");
+
+        const parsedGems = JSON.parse(rawText);
+        if (!Array.isArray(parsedGems) || parsedGems.length === 0) {
+          throw new Error("Invalid gems array");
+        }
+
+        const formattedNewGems = parsedGems.map((g, idx) => ({
+          id: `ai-${week.id}-${Date.now()}-${idx}`,
+          scripture: g.scripture,
+          title: g.title,
+          category: g.category,
+          isFeatured: false,
+          isAiGenerated: true,
+          insight: g.insight,
+          references: g.references || [],
+          comment: g.comment,
+          wolQuery: g.wolQuery || g.scripture
+        }));
+
+        const currentAi = state.aiGeneratedByWeek[week.id] || [];
+        state.aiGeneratedByWeek[week.id] = [...formattedNewGems, ...currentAi];
+        saveJson(STORAGE_KEYS.AI_CACHE, state.aiGeneratedByWeek);
+
+        // Reset filter to ALL so newly discovered gems are immediately visible
+        state.activeCategory = "ALL";
+        updateFilterPillsUI();
+        renderGems();
+
+        showBanner(
+          "success",
+          `<span>Added <strong>${formattedNewGems.length} new spiritual gems</strong> for <strong>${escapeHtml(week.reading)}</strong>. Click "Verify on WOL" on any card to explore the source articles.</span>`
+        );
+        setTimeout(hideBanner, 5500);
+      } catch (err) {
+        showBanner(
+          "error",
+          `<span>Unable to reach the research service right now. You can still study all curated gems or search <strong>${escapeHtml(week.reading)}</strong> directly on <a href="https://wol.jw.org/en/wol/s/r1/lp-e?q=${encodeURIComponent(week.reading)}" target="_blank" rel="noopener noreferrer" class="underline font-semibold">Watchtower Online Library</a>.</span>`
+        );
+      } finally {
+        state.isGenerating = false;
+        discoverMoreBtn.disabled = false;
+        discoverMoreBtn.classList.remove("opacity-70", "cursor-not-allowed");
+      }
+    }
+
+    // =========================================================================
+    // 8. EVENT LISTENERS & NAVIGATION
+    // =========================================================================
+    function selectWeekById(weekId) {
+      state.customWeek = null;
+      state.selectedWeekId = weekId;
+      hideBanner();
+      populateWeekDropdown();
+      renderWeekHeader();
+      renderGems();
+    }
+
+    weekSelect.addEventListener("change", (e) => {
+      const val = e.target.value;
+      if (val.startsWith("custom-")) return;
+      selectWeekById(val);
+    });
+
+    prevWeekBtn.addEventListener("click", () => {
+      const idx = SCHEDULE_2026.findIndex(w => w.id === state.selectedWeekId);
+      if (idx > 0) {
+        selectWeekById(SCHEDULE_2026[idx - 1].id);
+      } else {
+        selectWeekById(SCHEDULE_2026[0].id);
+      }
+    });
+
+    nextWeekBtn.addEventListener("click", () => {
+      const idx = SCHEDULE_2026.findIndex(w => w.id === state.selectedWeekId);
+      if (idx >= 0 && idx < SCHEDULE_2026.length - 1) {
+        selectWeekById(SCHEDULE_2026[idx + 1].id);
+      }
+    });
+
+    currentWeekBtn.addEventListener("click", () => {
+      const defaultWeek = SCHEDULE_2026.find(w => w.isCurrentDefault) || SCHEDULE_2026[0];
+      selectWeekById(defaultWeek.id);
+    });
+
+    toggleCustomBtn.addEventListener("click", () => {
+      customRangePanel.classList.toggle("hidden");
+      if (!customRangePanel.classList.contains("hidden")) {
+        customScriptureInput.focus();
+      }
+    });
+
+    customRangeForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const rawReading = customScriptureInput.value.trim();
+      if (!rawReading) return;
+
+      const customId = `custom-${rawReading.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
+      state.customWeek = {
+        id: customId,
+        dateLabel: "Personal Study Portion",
+        reading: rawReading,
+        focus: "Custom Bible Reading Research",
+        workbookPrompt: `Digging for spiritual gems in ${rawReading}: What lessons stand out about Jehovah, Christian living, or the ministry?`,
+        wolBookQuery: rawReading,
+        pubQuery: rawReading,
+        videoQuery: rawReading,
+        gems: []
+      };
+
+      state.activeCategory = "ALL";
+      updateFilterPillsUI();
+      populateWeekDropdown();
+      renderWeekHeader();
+      renderGems();
+      customRangePanel.classList.add("hidden");
+
+      // Automatically trigger AI Gem Discovery for custom scripture range
+      discoverMoreGemsWithGemini();
+    });
+
+    function updateFilterPillsUI() {
+      const pills = categoryFilterBar.querySelectorAll(".filter-pill");
+      pills.forEach(pill => {
+        const cat = pill.getAttribute("data-category");
+        if (cat === state.activeCategory) {
+          pill.className = "filter-pill active shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigojw-700 text-white shadow-xs transition";
+        } else {
+          pill.className = "filter-pill shrink-0 px-3.5 py-2 rounded-xl text-xs font-medium bg-white text-slate-700 border border-paper-300 hover:bg-paper-100 transition";
+        }
+      });
+    }
+
+    categoryFilterBar.addEventListener("click", (e) => {
+      const btn = e.target.closest(".filter-pill");
+      if (!btn) return;
+      state.activeCategory = btn.getAttribute("data-category");
+      updateFilterPillsUI();
+      renderGems();
+    });
+
+    discoverMoreBtn.addEventListener("click", discoverMoreGemsWithGemini);
+
+    // Personal weekly reflection auto-save
+    let saveTimeout = null;
+    weeklyReflectionTextarea.addEventListener("input", () => {
+      const week = getActiveWeekObj();
+      autoSaveIndicator.textContent = "Saving...";
+      clearTimeout(saveTimeout);
+      saveTimeout = setTimeout(() => {
+        state.reflections[week.id] = weeklyReflectionTextarea.value;
+        saveJson(STORAGE_KEYS.REFLECTIONS, state.reflections);
+        autoSaveIndicator.textContent = "Saved locally";
+      }, 300);
+    });
+
+    // Drawer controls
+    openNotesBtn.addEventListener("click", openDrawer);
+    closeNotesBtn.addEventListener("click", closeDrawer);
+    notesDrawerBackdrop.addEventListener("click", closeDrawer);
+
+    copyAllSavedBtn.addEventListener("click", () => {
+      if (state.starredGems.length === 0) return;
+      const compiled = state.starredGems
+        .map(g => `[${g.scripture}] ${g.title}\n"${g.comment}"`)
+        .join("\n\n");
+      copyStringFallback(compiled);
+
+      const orig = copyAllSavedBtn.textContent;
+      copyAllSavedBtn.textContent = "All Comments Copied!";
+      setTimeout(() => {
+        copyAllSavedBtn.textContent = orig;
+      }, 1800);
+    });
+
+    // Boot application
+    populateWeekDropdown();
+    renderWeekHeader();
+    renderGems();
+    updateSavedDrawerUI();
+  </script>
+</body>
+</html>
