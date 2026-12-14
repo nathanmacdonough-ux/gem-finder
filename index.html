@@ -1,0 +1,1838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spiritual Gem Finder — Weekly Bible Reading Companion</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['Newsreader', 'Georgia', 'serif'],
+          },
+          colors: {
+            paper: {
+              50: '#FAF9F6',
+              100: '#F4F1EA',
+              200: '#E8E3D8',
+              300: '#D6CEBE',
+            },
+            slateink: {
+              700: '#334155',
+              800: '#1E293B',
+              900: '#0F172A',
+            },
+            indigojw: {
+              50: '#EEF2FF',
+              100: '#E0E7FF',
+              600: '#3B4D8B',
+              700: '#2E3D72',
+              800: '#232F5B',
+            },
+            gemamber: {
+              50: '#FFFBEB',
+              100: '#FEF3C7',
+              500: '#D97706',
+              600: '#B45309',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Calm editorial styling with clean typography and zero horizontal overflow */
+    html, body {
+      background-color: #FAF9F6;
+      color: #1E293B;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .editorial-title {
+      font-family: 'Newsreader', Georgia, serif;
+    }
+
+    /* Hide scrollbar on horizontal pill bar while keeping touch scroll */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-paper-50 text-slateink-800 antialiased selection:bg-amber-100 selection:text-slateink-900">
+
+  <!-- Editorial Header -->
+  <header class="w-full border-b border-paper-200 bg-white/90">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 pt-5 pb-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div class="flex items-start sm:items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-indigojw-700 text-amber-300 flex items-center justify-center shadow-sm shrink-0 mt-0.5 sm:mt-0">
+            <!-- Gem Icon SVG -->
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 3h12l4 6-10 13L2 9Z" />
+              <path d="M11 3 8 9l4 13 4-13-3-6" />
+              <path d="M2 9h20" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h1 class="editorial-title text-2xl sm:text-3xl font-semibold tracking-tight text-slateink-900">
+                Spiritual Gem Finder
+              </h1>
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-100 text-gemamber-600 border border-amber-200/80">
+                Meeting Workbook
+              </span>
+              <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
+                132 Curated Gems
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+              Our Christian Life and Ministry — Current Week + 10 Future Weeks (WOL &amp; JW.org)
+            </p>
+          </div>
+        </div>
+
+        <!-- Saved Notes Drawer Toggle Button -->
+        <div class="flex items-center gap-2 self-start sm:self-center">
+          <button
+            id="openNotesBtn"
+            type="button"
+            class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-paper-100 hover:bg-paper-200/80 active:scale-[0.99] text-slateink-800 text-sm font-medium border border-paper-300/70 transition"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-gemamber-600" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+            </svg>
+            <span>My Meeting Notes</span>
+            <span id="savedCountBadge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full text-xs font-semibold bg-indigojw-700 text-white">
+              0
+            </span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+    <!-- 1. Weekly Reading Schedule Card -->
+    <section aria-labelledby="schedule-heading" class="bg-white rounded-2xl border border-paper-200 shadow-sm p-4 sm:p-6 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-indigojw-600">
+            Weekly Bible Reading Schedule
+          </span>
+          <h2 id="schedule-heading" class="editorial-title text-xl sm:text-2xl font-semibold text-slateink-900 mt-0.5">
+            Select Week or Search Gems
+          </h2>
+        </div>
+        <button
+          id="toggleCustomBtn"
+          type="button"
+          class="self-start sm:self-auto inline-flex items-center gap-1.5 text-xs font-medium text-indigojw-700 hover:text-indigojw-800 bg-indigojw-50 hover:bg-indigojw-100/80 px-3 py-2 rounded-xl transition"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+          </svg>
+          <span>Search All 132 Gems</span>
+        </button>
+      </div>
+
+      <!-- Week Dropdown + Navigation Buttons -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-stretch">
+        <div class="md:col-span-8">
+          <label for="weekSelect" class="sr-only">Choose Reading Week</label>
+          <div class="relative">
+            <select
+              id="weekSelect"
+              class="w-full appearance-none rounded-xl border border-paper-300 bg-paper-50 hover:bg-white focus:bg-white px-4 py-3 pr-10 text-sm sm:text-base font-medium text-slateink-900 focus:outline-none focus:ring-2 focus:ring-indigojw-600/30 focus:border-indigojw-600 transition cursor-pointer"
+            ></select>
+            <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-slate-500">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="m6 9 6 6 6-6"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="md:col-span-4 flex items-center gap-2">
+          <button
+            id="prevWeekBtn"
+            type="button"
+            title="Previous Week"
+            class="flex-1 py-3 px-3 rounded-xl border border-paper-300 bg-white hover:bg-paper-100 text-slateink-700 text-xs sm:text-sm font-medium transition flex items-center justify-center gap-1"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
+            <span>Prev</span>
+          </button>
+          <button
+            id="currentWeekBtn"
+            type="button"
+            class="flex-1 py-3 px-3 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-gemamber-600 text-xs sm:text-sm font-semibold transition text-center"
+          >
+            This Week
+          </button>
+          <button
+            id="nextWeekBtn"
+            type="button"
+            title="Next Week"
+            class="flex-1 py-3 px-3 rounded-xl border border-paper-300 bg-white hover:bg-paper-100 text-slateink-700 text-xs sm:text-sm font-medium transition flex items-center justify-center gap-1"
+          >
+            <span>Next</span>
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Search Panel -->
+      <div id="customRangePanel" class="hidden pt-2 border-t border-paper-200">
+        <form id="customRangeForm" class="flex flex-col sm:flex-row gap-2.5">
+          <div class="flex-1">
+            <label for="customScriptureInput" class="block text-xs font-medium text-slate-600 mb-1">
+              Search all 132 gems by scripture, book, or keyword (e.g., <span class="font-semibold text-slateink-800">scales</span>, <span class="font-semibold text-slateink-800">watchman</span>, <span class="font-semibold text-slateink-800">Ezekiel 18</span>, <span class="font-semibold text-slateink-800">Tyre</span>)
+            </label>
+            <input
+              id="customScriptureInput"
+              type="text"
+              placeholder="Enter scripture, chapter, or topic keyword..."
+              class="w-full rounded-xl border border-paper-300 bg-paper-50 focus:bg-white px-3.5 py-2.5 text-sm text-slateink-900 focus:outline-none focus:ring-2 focus:ring-indigojw-600/30 focus:border-indigojw-600"
+            />
+          </div>
+          <div class="flex items-end gap-2">
+            <button
+              type="submit"
+              class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-indigojw-700 hover:bg-indigojw-800 text-white text-sm font-medium shadow-sm transition"
+            >
+              Search Gems
+            </button>
+            <button
+              id="clearSearchBtn"
+              type="button"
+              class="hidden px-3 py-2.5 rounded-xl bg-paper-100 hover:bg-paper-200 text-slate-700 text-sm font-medium transition"
+            >
+              Reset
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Selected Week Summary & Direct JW.org / WOL Links -->
+      <div class="rounded-xl bg-paper-100/80 border border-paper-200 p-3.5 sm:p-4 flex flex-col gap-3">
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="activeReadingBadge" class="text-base sm:text-lg font-bold text-indigojw-800">
+              Ezekiel 5–6
+            </span>
+            <span id="activeDateLabel" class="text-xs sm:text-sm text-slate-600 font-medium">
+              December 14–20, 2026
+            </span>
+            <span id="activeFocusTag" class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium bg-white text-slate-700 border border-paper-300/80">
+              Exact Judgment, Jehovah’s Feelings &amp; Pure Worship
+            </span>
+          </div>
+          <p id="activeWorkbookPrompt" class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+            Workbook Focus: What spiritual gems from this week’s Bible reading would you like to share regarding Jehovah, the field ministry, or something else?
+          </p>
+        </div>
+
+        <!-- Quick Launch Buttons to WOL & JW.org -->
+        <div class="flex flex-wrap items-center gap-2 pt-1">
+          <a
+            id="wolReadingLink"
+            href="https://wol.jw.org/en/wol/s/r1/lp-e?q=Ezekiel+5-6"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-indigojw-50 text-indigojw-700 border border-paper-300 text-xs font-medium shadow-2xs transition"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            <span>Read on WOL</span>
+          </a>
+
+          <a
+            id="jwWorkbookLink"
+            href="https://www.jw.org/en/library/jw-meeting-workbook/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-indigojw-50 text-indigojw-700 border border-paper-300 text-xs font-medium shadow-2xs transition"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            <span>Meeting Workbook (JW.org)</span>
+          </a>
+
+          <a
+            id="jwVideoSearchLink"
+            href="https://www.jw.org/en/search/?q=Ezekiel"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-amber-50 text-gemamber-600 border border-amber-200 text-xs font-medium shadow-2xs transition"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            <span>Videos &amp; Media (JW.org)</span>
+          </a>
+
+          <a
+            id="wolPubSearchLink"
+            href="https://wol.jw.org/en/wol/s/r1/lp-e?q=Pure+Worship+Ezekiel"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-paper-50 text-slate-700 border border-paper-300 text-xs font-medium shadow-2xs transition"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <span>WOL Publication Search</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Category Filter Bar & Gem Count -->
+    <section class="space-y-3">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div id="categoryFilterBar" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" role="tablist" aria-label="Filter gems by category">
+          <button type="button" data-category="ALL" class="filter-pill active shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigojw-700 text-white shadow-xs transition">
+            All Gems
+          </button>
+          <button type="button" data-category="Workbook Featured" class="filter-pill shrink-0 px-3.5 py-2 rounded-xl text-xs font-medium bg-white text-slate-700 border border-paper-300 hover:bg-paper-100 transition">
+            Workbook Featured
+          </button>
+          <button type="button" data-category="Jehovah's Qualities" class="filter-pill shrink-0 px-3.5 py-2 rounded-xl text-xs font-medium bg-white text-slate-700 border border-paper-300 hover:bg-paper-100 transition">
+            Jehovah’s Qualities
+          </button>
+          <button type="button" data-category="Prophetic Insight" class="filter-pill shrink-0 px-3.5 py-2 rounded-xl text-xs font-medium bg-white text-slate-700 border border-paper-300 hover:bg-paper-100 transition">
+            Prophetic Insight
+          </button>
+          <button type="button" data-category="Practical Lesson" class="filter-pill shrink-0 px-3.5 py-2 rounded-xl text-xs font-medium bg-white text-slate-700 border border-paper-300 hover:bg-paper-100 transition">
+            Practical Lessons
+          </button>
+          <button type="button" data-category="Ministry & Courage" class="filter-pill shrink-0 px-3.5 py-2 rounded-xl text-xs font-medium bg-white text-slate-700 border border-paper-300 hover:bg-paper-100 transition">
+            Ministry &amp; Courage
+          </button>
+          <button type="button" data-category="Pure Worship" class="filter-pill shrink-0 px-3.5 py-2 rounded-xl text-xs font-medium bg-white text-slate-700 border border-paper-300 hover:bg-paper-100 transition">
+            Pure Worship
+          </button>
+          <button type="button" data-category="Historical/Cultural Context" class="filter-pill shrink-0 px-3.5 py-2 rounded-xl text-xs font-medium bg-white text-slate-700 border border-paper-300 hover:bg-paper-100 transition">
+            Historical Context
+          </button>
+        </div>
+
+        <div class="shrink-0 self-start sm:self-center inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-paper-200 text-xs font-medium text-slate-600">
+          <span class="w-2 h-2 rounded-full bg-gemamber-500"></span>
+          <span id="gemCountDisplay">Showing 12 gems</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Status Banner -->
+    <div id="statusBanner" class="hidden rounded-2xl border p-4 text-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3"></div>
+
+    <!-- 3. Gems Feed Container -->
+    <section aria-label="Spiritual Gems List" id="gemsContainer" class="space-y-4"></section>
+
+    <!-- 4. Personal Study Reflection Box -->
+    <section aria-labelledby="weekly-reflection-heading" class="bg-white rounded-2xl border border-paper-200 shadow-sm p-4 sm:p-6 space-y-3">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-gemamber-600">
+            Personal Meeting Preparation
+          </span>
+          <h3 id="weekly-reflection-heading" class="editorial-title text-lg sm:text-xl font-semibold text-slateink-900">
+            My Personal Reflection for <span id="reflectionWeekLabel">Ezekiel 5–6</span>
+          </h3>
+        </div>
+        <span id="autoSaveIndicator" class="text-xs text-slate-400">Saved locally</span>
+      </div>
+      <p class="text-xs text-slate-500">
+        Jot down your own thoughts, cross-references from the Study Bible, or points from JW.org videos. Automatically saved on your device.
+      </p>
+      <textarea
+        id="weeklyReflectionTextarea"
+        rows="3"
+        placeholder="Write a personal note or a 30-second comment you plan to raise your hand for..."
+        class="w-full rounded-xl border border-paper-300 bg-paper-50 focus:bg-white p-3.5 text-sm text-slateink-800 leading-relaxed focus:outline-none focus:ring-2 focus:ring-indigojw-600/30 focus:border-indigojw-600 transition"
+      ></textarea>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="w-full border-t border-paper-200 bg-white/70 mt-10">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-5 text-xs text-slate-500 flex flex-col sm:flex-row items-center justify-between gap-2">
+      <p>
+        Designed for personal Bible study alongside <a href="https://www.jw.org" target="_blank" rel="noopener noreferrer" class="text-indigojw-700 font-medium hover:underline">JW.org</a> and the <a href="https://wol.jw.org" target="_blank" rel="noopener noreferrer" class="text-indigojw-700 font-medium hover:underline">Watchtower Online Library (WOL)</a>.
+      </p>
+      <p class="text-slate-400">Verify references directly in WOL.</p>
+    </div>
+  </footer>
+
+  <!-- Slide-Over Drawer: My Meeting Notes -->
+  <div id="notesDrawerBackdrop" class="fixed inset-0 bg-slateink-900/40 backdrop-blur-[1px] z-40 hidden transition-opacity"></div>
+  <aside
+    id="notesDrawer"
+    aria-label="My Meeting Notes Drawer"
+    class="fixed top-0 right-0 h-full w-full max-w-md bg-paper-50 border-l border-paper-300 shadow-2xl z-50 transform translate-x-full transition-transform duration-200 ease-out flex flex-col"
+  >
+    <div class="p-4 sm:p-5 bg-white border-b border-paper-200 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <span class="w-8 h-8 rounded-lg bg-amber-100 text-gemamber-600 flex items-center justify-center">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+          </svg>
+        </span>
+        <div>
+          <h2 class="editorial-title text-lg font-semibold text-slateink-900">My Meeting Notes</h2>
+          <p class="text-xs text-slate-500">Starred gems &amp; ready-to-share comments</p>
+        </div>
+      </div>
+      <button
+        id="closeNotesBtn"
+        type="button"
+        aria-label="Close drawer"
+        class="p-2 rounded-xl text-slate-500 hover:text-slateink-900 hover:bg-paper-100 transition"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+
+    <div id="savedGemsList" class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-3"></div>
+
+    <div class="p-4 bg-white border-t border-paper-200 flex items-center justify-between gap-2">
+      <button
+        id="copyAllSavedBtn"
+        type="button"
+        class="flex-1 py-2.5 px-4 rounded-xl bg-indigojw-700 hover:bg-indigojw-800 text-white text-xs sm:text-sm font-semibold transition"
+      >
+        Copy All Starred Comments
+      </button>
+    </div>
+  </aside>
+
+  <script>
+    // =========================================================================
+    // 1. MEETING WORKBOOK SCHEDULE: THIS WEEK (DEC 14–20, 2026) + 10 FUTURE WEEKS
+    //    11 Weeks Total x 12 Gems Per Week = 132 Curated Gems
+    // =========================================================================
+    function makeGem(weekPrefix, num, scripture, title, category, isFeatured, insight, references, comment, wolQuery) {
+      return {
+        id: `${weekPrefix}-g${num}`,
+        scripture,
+        title,
+        category,
+        isFeatured: Boolean(isFeatured),
+        insight,
+        references,
+        comment,
+        wolQuery: wolQuery || scripture
+      };
+    }
+
+    const SCHEDULE_2026 = [
+      {
+        id: "2026-12-14",
+        dateLabel: "December 14–20, 2026",
+        isCurrentDefault: true,
+        reading: "Ezekiel 5–6",
+        focus: "Exact Judgment, Jehovah’s Feelings & Pure Worship",
+        workbookPrompt: "What spiritual gems from this week’s Bible reading (Ezekiel 5–6) would you like to share regarding Jehovah, the field ministry, or something else?",
+        wolBookQuery: "Ezekiel 5-6",
+        pubQuery: "Pure Worship chapter 6 Ezekiel 5 Ezekiel 6",
+        videoQuery: "Pure Worship Ezekiel Jehovah feelings",
+        gems: [
+          makeGem("w0", 1, "Ezekiel 5:1, 2", "Weighing the Hair on Scales — Jehovah’s Exact, Impartial Judgment", "Workbook Featured", true,
+            "Ezekiel shaved his head and beard with a sharp sword and weighed the hair on balance scales into thirds. This showed Jehovah’s judgment on Jerusalem was never rash or impulsive—it was carefully measured, fair, and thorough.",
+            ["Pure Worship of Jehovah—Restored at Last! (rr), chap. 6, par. 6", "Insight on the Scriptures (it-1), 'Scales'", "JW.org Study Bible — Ezekiel 5:1, 2"],
+            "In Ezekiel 5:1, 2, Jehovah had Ezekiel weigh his shaved hair on scales before dividing it. This shows that Jehovah’s judgments are never rash or out of control—every execution of justice is carefully weighed and fair.",
+            "Ezekiel 5:1 2 scales pure worship"),
+          makeGem("w0", 2, "Ezekiel 5:3, 4", "A Few Strands Wrapped in the Garment — Preserving a Faithful Remnant", "Jehovah's Qualities", false,
+            "While most of the hair was burned, struck with a sword, or scattered, Ezekiel wrapped a few strands in the folds of his garment. Even when executing wide judgment, Jehovah identifies and preserves obedient individuals.",
+            ["Pure Worship of Jehovah—Restored at Last! (rr), chap. 6, pars. 7–8", "The Watchtower, w07 7/1 p. 11"],
+            "Ezekiel 5:3 mentions wrapping just a few strands of hair in the folds of his garment. Even during severe judgment on a rebellious nation, Jehovah never sweeps away the righteous with the wicked.",
+            "Ezekiel 5:3 folds of your garment"),
+          makeGem("w0", 3, "Ezekiel 5:5–7", "Set in the Center of the Nations — Privilege Brings Responsibility", "Ministry & Courage", false,
+            "Jehovah placed Jerusalem 'in the center of the nations' to be a beacon of pure worship, yet she acted worse than surrounding peoples. Today, our privilege of bearing God’s name calls for conduct that shines brightly.",
+            ["Pure Worship of Jehovah—Restored at Last! (rr), chap. 6, pars. 9–11", "JW.org Video: 'Let Your Light Shine'"],
+            "In Ezekiel 5:5–7, Jerusalem was placed 'in the center of the nations' as a spiritual light, yet copied their bad ways. Neighbors and coworkers observe our conduct, reminding us to uphold Jehovah’s standards everywhere.",
+            "Ezekiel 5:5 center of the nations"),
+          makeGem("w0", 4, "Ezekiel 5:8–10", "Executing Judgments in Full View of the Nations", "Prophetic Insight", false,
+            "Because Jerusalem openly brought reproach on Jehovah before watching nations, her discipline was equally public—showing observers that the true God does not excuse corruption among his professed people.",
+            ["Pure Worship of Jehovah—Restored at Last! (rr), chap. 6, pars. 9–10", "Insight on the Scriptures (it-2), 'Jerusalem'"],
+            "Ezekiel 5:8 shows that when God’s people publicly shame his name, Jehovah acts to clear his reputation. Keeping our conduct clean protects Jehovah’s good name in our community.",
+            "Ezekiel 5:8 before the eyes of the nations"),
+          makeGem("w0", 5, "Ezekiel 5:11, 12", "Defiling Jehovah’s Sanctuary With Detestable Idols", "Pure Worship", false,
+            "Because the people polluted Jehovah’s holy temple with disgusting idols, Jehovah withdrew his protection and 'looked on with no pity,' fulfilling the judgment through pestilence, famine, sword, and scattering.",
+            ["Pure Worship of Jehovah—Restored at Last! (rr), chap. 5, pars. 3–6", "Insight on the Scriptures (it-2), 'Sanctuary'"],
+            "Ezekiel 5:11 shows why Jehovah withdrew protection from Jerusalem: they defiled his sanctuary with detestable things. Keeping our worship free from false practices protects our bond with Jehovah.",
+            "Ezekiel 5:11 defiled my sanctuary"),
+          makeGem("w0", 6, "Ezekiel 5:13–17", "“I, Jehovah, Have Spoken in My Zeal” — Devotion to Pure Worship", "Jehovah's Qualities", false,
+            "Jehovah’s 'zeal' reflects his intense devotion to what is right and his refusal to share worship with lifeless idols. Imitating his zeal keeps us loyal and active in fine works.",
+            ["Insight on the Scriptures (it-2), 'Zeal'", "Pure Worship of Jehovah—Restored at Last! (rr), chap. 5, par. 6"],
+            "Ezekiel 5:13 emphasizes that Jehovah acts 'in my zeal.' His righteous zeal shows how deeply he values pure worship and inspires us to be zealous for fine works today.",
+            "Ezekiel 5:13 spoken in my zeal"),
+          makeGem("w0", 7, "Ezekiel 6:1–3", "Prophesying Against the Mountains of Israel", "Ministry & Courage", false,
+            "Hilltops and mountains hosted pagan shrines, so Jehovah told Ezekiel to face the mountains of Israel and speak boldly—encouraging us to share Bible truth clearly even where false beliefs run deep.",
+            ["Pure Worship of Jehovah—Restored at Last! (rr), chap. 6, par. 12", "Insight on the Scriptures (it-2), 'Mountain'"],
+            "In Ezekiel 6:2, 3, Ezekiel faced the mountains of Israel where false altars stood and spoke boldly. That encourages us to witness tactfully yet courageously even in territories dominated by false religion.",
+            "Ezekiel 6:2 3 mountains of Israel"),
+          makeGem("w0", 8, "Ezekiel 6:4–7", "Smashing the High Places and Incense Stands", "Prophetic Insight", false,
+            "Jehovah foretold that idolatrous altars and incense stands would be smashed and deserted, proving idols cannot save. Pure worship requires removing idols completely rather than leaving remnants.",
+            ["Pure Worship of Jehovah—Restored at Last! (rr), chap. 6, pars. 12–13", "Insight on the Scriptures (it-1), 'High Places'"],
+            "In Ezekiel 6:4–6, every high place and incense stand was to be demolished. To keep Jehovah’s blessing, we completely remove any idolatrous habits or distractions from our lives.",
+            "Ezekiel 6:4 6 high places"),
+          makeGem("w0", 9, "Ezekiel 6:8–10", "Jehovah Is Deeply 'Hurt' by Unfaithfulness", "Practical Lesson", false,
+            "Jehovah said he felt 'hurt by their adulterous heart that turned away from me.' Far from being unfeeling, Jehovah feels genuine emotional pain when his servants stray—and joy when we stay loyal.",
+            ["The Watchtower, w20.09 p. 20 — 'Make Jehovah's Heart Glad'", "Pure Worship of Jehovah—Restored at Last! (rr), chap. 6, par. 14", "JW Broadcasting: 'Jehovah Cares About Your Feelings'"],
+            "Ezekiel 6:9 touches the heart because Jehovah says he was 'hurt' when his people turned away to idols. Remembering that our choices affect Jehovah’s feelings motivates us to stay loyal.",
+            "Ezekiel 6:9 hurt by their adulterous heart"),
+          makeGem("w0", 10, "Ezekiel 6:11, 12", "“Clap Your Hands and Stamp Your Feet” — Earnest Concern", "Historical/Cultural Context", false,
+            "Clapping the hands and stamping the feet were vivid ancient gestures of deep emotion and grief over coming calamity. Ezekiel delivered his warning with heartfelt earnestness, not indifference.",
+            ["Insight on the Scriptures (it-1), 'Attitudes and Gestures'", "The Watchtower, w07 7/1 p. 12"],
+            "In Ezekiel 6:11, clapping hands and stamping feet showed how serious the warning was. Speaking with warmth and conviction helps people sense that we genuinely care about their future.",
+            "Ezekiel 6:11 clap your hands and stamp your feet"),
+          makeGem("w0", 11, "Ezekiel 6:13", "False Worship Under Every Luxuriant Tree", "Pure Worship", false,
+            "Burning incense to idols beneath shady oaks and leafy trees could not protect idolaters when judgment struck—showing that only Jehovah can truly shelter his people.",
+            ["Insight on the Scriptures (it-1), 'Idol, Idolatry'", "Pure Worship of Jehovah—Restored at Last! (rr), chap. 6, par. 13"],
+            "Ezekiel 6:13 shows that burning incense under 'every luxuriant tree' couldn’t save idolaters in the day of reckoning. Wholehearted devotion to Jehovah is our only real security.",
+            "Ezekiel 6:13 luxuriant tree"),
+          makeGem("w0", 12, "Ezekiel 6:14", "“They Will Have to Know That I Am Jehovah”", "Pure Worship", false,
+            "Appearing repeatedly throughout Ezekiel, 'They will have to know that I am Jehovah' highlights the central purpose of God’s actions: sanctifying Jehovah’s great name and vindicating his sovereignty.",
+            ["Pure Worship of Jehovah—Restored at Last! (rr), chap. 1, par. 22 & chap. 6, par. 15", "JW.org Video: 'Introduction to Ezekiel'"],
+            "Ezekiel 6:14 states a core theme of Ezekiel: 'They will have to know that I am Jehovah.' Every prophecy and judgment ultimately clears Jehovah’s name and establishes pure worship forever.",
+            "Ezekiel 6:14 know that I am Jehovah")
+        ]
+      },
+      {
+        id: "2026-12-21",
+        dateLabel: "December 21–27, 2026",
+        reading: "Ezekiel 7–8",
+        focus: "The End Has Come & Abominations Inside the Temple",
+        workbookPrompt: "How do Ezekiel chapters 7 and 8 warn us against materialism and secret spiritual compromise?",
+        wolBookQuery: "Ezekiel 7-8",
+        pubQuery: "Pure Worship chapter 5 Ezekiel 7 8 temple abominations",
+        videoQuery: "Ezekiel 7:19 silver gold materialism",
+        gems: [
+          makeGem("w1", 1, "Ezekiel 7:1–4", "“An End! The End Has Come!” — Patience Has a Limit", "Prophetic Insight", false,
+            "After centuries of warning through prophets, the appointed time arrived and the end came swiftly without pity. Jehovah’s patience toward today’s wicked system likewise has a definite end.",
+            ["Pure Worship of Jehovah—Restored at Last! (rr), chap. 6, par. 12", "The Watchtower, w15 8/15 p. 15"],
+            "Ezekiel 7:2, 3 repeats 'The end has come!' to stress that Jehovah’s patience, though generous, has a fixed limit. Living with urgency now prepares us for this system’s end.",
+            "Ezekiel 7:2 3 the end has come"),
+          makeGem("w1", 2, "Ezekiel 7:5–9", "“A Calamity, a Unique Calamity, Is Coming!”", "Jehovah's Qualities", false,
+            "Jerusalem’s fall in 607 B.C.E. was a 'unique calamity,' foreshadowing the coming great tribulation that Jesus described as unmatched since the world’s beginning (Matt. 24:21).",
+            ["Pure Worship of Jehovah—Restored at Last! (rr), chap. 16", "The Watchtower, w07 7/1 p. 12"],
+            "Ezekiel 7:5 calls Jerusalem’s fall a 'unique calamity' that forced people to know Jehovah. It points ahead to the great tribulation and motivates us to stay spiritually alert.",
+            "Ezekiel 7:5 unique calamity"),
+          makeGem("w1", 3, "Ezekiel 7:10–13", "“The Rod Has Blossomed; Presumptuousness Has Sprouted”", "Historical/Cultural Context", false,
+            "Judah’s arrogance had grown like a fast-sprouting rod, and Babylon served as the 'rod' of discipline to humble their pride and render buying and selling meaningless.",
+            ["Insight on the Scriptures (it-2), 'Rod'", "The Watchtower, w07 7/1 p. 12"],
+            "Ezekiel 7:10 shows that when 'presumptuousness has sprouted' in a heart, discipline follows. Staying modest and teachable protects us from spiritual pride.",
+            "Ezekiel 7:10 rod has blossomed"),
+          makeGem("w1", 4, "Ezekiel 7:14–18", "“They Have Blown the Trumpet... but No One Goes to Battle”", "Practical Lesson", false,
+            "Because Judah had abandoned Jehovah, when the alarm sounded, courage vanished and hands hung limp. Without Jehovah’s backing, human defenses fail in a crisis.",
+            ["The Watchtower, w07 7/1 p. 12"],
+            "Ezekiel 7:14, 17 shows how Judah’s fighters lost heart when Jehovah withdrew support. Real courage in future trials comes from drawing close to Jehovah now.",
+            "Ezekiel 7:14 blown the trumpet"),
+          makeGem("w1", 5, "Ezekiel 7:19", "Silver and Gold Will Not Save in the Day of Jehovah’s Fury", "Workbook Featured", true,
+            "During Jerusalem’s siege, money could not buy food or safety—inhabitants threw silver into the streets like something abhorrent. This urges us to store up spiritual treasures rather than relying on wealth.",
+            ["Pure Worship of Jehovah—Restored at Last! (rr), chap. 6, par. 12", "The Watchtower, w17.07 p. 9 — 'Seek the True Riches'", "JW.org Video: 'Why We Must Seek First the Kingdom'"],
+            "Ezekiel 7:19 warns that neither silver nor gold will rescue people in Jehovah’s fury. Prioritizing our friendship with Jehovah over material things gives lasting security.",
+            "Ezekiel 7:19 silver into the streets"),
+          makeGem("w1", 6, "Ezekiel 7:20–22", "Turning Beautiful Ornaments Into Detestable Idols", "Pure Worship", false,
+            "Instead of honoring Jehovah’s temple with their silver and gold, the people made pagan idols from them, causing Jehovah to turn his face away while invaders profaned the sanctuary.",
+            ["Pure Worship of Jehovah—Restored at Last! (rr), chap. 5, par. 5"],
+            "Ezekiel 7:20 warns against turning God’s gifts into sources of pride or idolatry. We want to use our time, talents, and resources to honor Jehovah’s worship.",
+            "Ezekiel 7:20 beautiful ornaments"),
+          makeGem("w1", 7, "Ezekiel 7:23–27", "“Make the Chain, Because the Land Is Full of Bloodshed”", "Prophetic Insight", false,
+            "Ezekiel’s symbolic chain pictured the shackles of Babylonian exile binding a violent land, where prophets, priests, and elders could offer no reliable guidance.",
+            ["Insight on the Scriptures (it-1), 'Chain'", "The Watchtower, w07 7/1 p. 12"],
+            "In Ezekiel 7:23, 26, when society rejected God’s law, prophets had no vision and elders had no counsel. Only Jehovah’s Word gives steady guidance in a violent world.",
+            "Ezekiel 7:23 make the chain"),
+          makeGem("w1", 8, "Ezekiel 8:1–4", "Carried in Vision From Babylon to Jerusalem", "Prophetic Insight", false,
+            "Sitting with elders in Babylon, Ezekiel was carried in vision to Jerusalem’s temple so he could witness firsthand why Jehovah’s judgment was completely just.",
+            ["Pure Worship of Jehovah—Restored at Last! (rr), chap. 5, pars. 2–3"],
+            "Ezekiel 8:1–3 shows Jehovah taking Ezekiel in vision right into Jerusalem’s temple courts so he could see hidden corruption firsthand and see the justice of God’s verdict.",
+            "Ezekiel 8:1 4 visions of God to Jerusalem"),
+          makeGem("w1", 9, "Ezekiel 8:5, 6", "The Idol of Jealousy Driving Jehovah From His Sanctuary", "Pure Worship", false,
+            "Near the north gate of Jehovah’s temple stood an 'idol of jealousy' that provoked Jehovah’s righteous jealousy and drove him away from his own house.",
+            ["Pure Worship of Jehovah—Restored at Last! (rr), chap. 5, pars. 4–6", "Insight on the Scriptures (it-1), 'Jealousy'"],
+            "In Ezekiel 8:5, 6, an 'idol of jealousy' stood inside the temple courtyard. Jehovah requires exclusive devotion—we cannot mix pure worship with worldly idols.",
+            "Ezekiel 8:5 6 idol of jealousy"),
+          makeGem("w1", 10, "Ezekiel 8:7–12", "“Jehovah Does Not See Us” — Danger of Secret Compromise", "Practical Lesson", false,
+            "In a hidden room, 70 elders burned incense to carved reptiles and beasts in the dark, claiming 'Jehovah does not see us.' Nothing is ever hidden from Jehovah’s eyes.",
+            ["Pure Worship of Jehovah—Restored at Last! (rr), chap. 5, pars. 11–14", "JW.org Video: 'Jehovah Sees Everything'"],
+            "In Ezekiel 8:12, elders reasoned in the dark, 'Jehovah does not see us.' Remembering that Jehovah sees all protects us from secret compromises online or in private.",
+            "Ezekiel 8:12 Jehovah does not see us"),
+          makeGem("w1", 11, "Ezekiel 8:14, 15", "Women Weeping for the False God Tammuz at the Temple Gate", "Historical/Cultural Context", false,
+            "Tammuz was a Mesopotamian fertility deity mourned each summer. Israelite women were performing that pagan rite right at the gate of Jehovah’s sanctuary.",
+            ["Pure Worship of Jehovah—Restored at Last! (rr), chap. 5, pars. 15–16", "Insight on the Scriptures (it-2), 'Tammuz'"],
+            "Ezekiel 8:14 shows pagan mourning customs tied to Tammuz creeping into Jerusalem, reminding us to check the roots of customs so we keep worship pure.",
+            "Ezekiel 8:14 weeping for Tammuz"),
+          makeGem("w1", 12, "Ezekiel 8:16–18", "25 Men With Backs to the Temple Bowing to the Sun", "Pure Worship", false,
+            "In the inner courtyard, 25 men turned their backs on Jehovah’s temple to worship the rising sun—putting creation ahead of the Creator and showing contempt for Jehovah.",
+            ["Pure Worship of Jehovah—Restored at Last! (rr), chap. 5, pars. 17–19", "The Watchtower, w07 7/1 p. 12"],
+            "Ezekiel 8:16 pictures men turning their backs on Jehovah’s temple to bow to the sun—worshipping creation instead of the Creator. True worship keeps Jehovah central.",
+            "Ezekiel 8:16 bowing down to the sun")
+        ]
+      },
+      {
+        id: "2026-12-28",
+        dateLabel: "December 28, 2026 – January 3, 2027",
+        reading: "Ezekiel 9–10",
+        focus: "Marking for Survival & Jehovah’s Glory Leaves the Temple",
+        workbookPrompt: "What must we do today to receive the symbolic mark for survival described in Ezekiel chapter 9?",
+        wolBookQuery: "Ezekiel 9-10",
+        pubQuery: "Pure Worship chapter 16 marking for survival Ezekiel 9 10",
+        videoQuery: "Ezekiel 9 marking for survival pure worship",
+        gems: [
+          makeGem("w2", 1, "Ezekiel 9:1, 2", "Six Armed Men & the Man With a Secretary’s Inkhorn", "Prophetic Insight", false,
+            "The six men with smashing weapons picture heavenly execution forces led by Jesus Christ, while the man in linen with an inkhorn represents Jesus marking faithful ones for survival.",
+            ["Pure Worship of Jehovah—Restored at Last! (rr), chap. 16, pars. 7–11", "The Watchtower, w16.06 p. 16"],
+            "Ezekiel 9:2 highlights Jesus Christ’s dual role: marking faithful ones to survive the great tribulation and leading heavenly forces to execute judgment.",
+            "Ezekiel 9:2 secretary's inkhorn"),
+          makeGem("w2", 2, "Ezekiel 9:3, 4", "Sighing and Groaning Over Detestable Things — Marked for Survival", "Workbook Featured", true,
+            "Only those genuinely 'sighing and groaning' over wickedness in Jerusalem received the protective mark. Today, Jesus marks those who grieve over world wickedness and embrace pure worship.",
+            ["Pure Worship of Jehovah—Restored at Last! (rr), chap. 16, pars. 12–17", "The Watchtower, w16.06 p. 16"],
+            "Ezekiel 9:4 shows that surviving judgment takes more than outward routine—we must genuinely 'sigh and groan' over wickedness and stay distinct from worldly attitudes.",
+            "Ezekiel 9:4 sighing and groaning pure worship"),
+          makeGem("w2", 3, "Ezekiel 9:5–7", "“You Should Start From My Sanctuary”", "Pure Worship", false,
+            "Judgment began right at Jehovah’s sanctuary with unfaithful elders, sparing anyone marked. Knowing the truth brings heightened accountability; hypocrisy among God’s people is judged first.",
+            ["Pure Worship of Jehovah—Restored at Last! (rr), chap. 16, pars. 18–20", "The Watchtower, w07 7/1 p. 13"],
+            "Ezekiel 9:6 warns that judgment starts 'from my sanctuary.' Having the privilege of knowing Jehovah means we never take our spiritual standing for granted.",
+            "Ezekiel 9:6 start from my sanctuary"),
+          makeGem("w2", 4, "Ezekiel 9:8–10", "Ezekiel’s Compassionate Plea vs. Jehovah’s Righteous Verdict", "Jehovah's Qualities", false,
+            "Ezekiel pleaded for surviving Israelites, showing deep empathy, while Jehovah explained why extreme bloodshed and corruption required judgment—even as marked ones were spared.",
+            ["Pure Worship of Jehovah—Restored at Last! (rr), chap. 16, par. 15", "The Watchtower, w07 7/1 p. 13"],
+            "Ezekiel 9:8 reveals Ezekiel’s tender concern for people. While we preach earnestly to help others, we also trust completely in Jehovah’s righteous justice.",
+            "Ezekiel 9:8 10 destroy all the remaining ones"),
+          makeGem("w2", 5, "Ezekiel 9:11", "“I Have Done Just as You Commanded Me”", "Practical Lesson", false,
+            "The man clothed in linen reported back that he had carried out Jehovah’s command faithfully—setting a clear example of thorough, conscientious obedience.",
+            ["Pure Worship of Jehovah—Restored at Last! (rr), chap. 16, par. 11"],
+            "In Ezekiel 9:11, the man in linen reported, 'I have done just as you commanded me.' Following congregation direction faithfully and completely pleases Jehovah.",
+            "Ezekiel 9:11 done just as you commanded me"),
+          makeGem("w2", 6, "Ezekiel 10:1, 2", "Coals of Fire From Between the Chariot Wheels", "Prophetic Insight", false,
+            "Fiery coals were taken from between the wheels of Jehovah’s celestial chariot to scatter over Jerusalem, showing the city’s fiery destruction came by divine decree.",
+            ["Pure Worship of Jehovah—Restored at Last! (rr), chap. 5, par. 20", "Insight on the Scriptures (it-1), 'Cherub'"],
+            "In Ezekiel 10:2, coals taken from between the wheels showed Jerusalem’s destruction was not random—it was directed from Jehovah’s heavenly throne.",
+            "Ezekiel 10:2 coals of fire"),
+          makeGem("w2", 7, "Ezekiel 10:3–5", "Glory Cloud & Sound of Cherubs’ Wings Like God Almighty", "Jehovah's Qualities", false,
+            "The radiant cloud of Jehovah’s glory filled the inner court, and the cherubs’ wings sounded like the voice of God Almighty—underscoring the awe-inspiring power behind Jehovah’s purpose.",
+            ["Pure Worship of Jehovah—Restored at Last! (rr), chap. 1, par. 21"],
+            "Ezekiel 10:5 compares the sound of the cherubs’ wings to 'the voice of God Almighty.' Knowing mighty angelic forces back our ministry gives strong confidence.",
+            "Ezekiel 10:5 sound of the wings of the cherubs"),
+          makeGem("w2", 8, "Ezekiel 10:6–8", "Teamwork Between the Cherub and the Man in Linen", "Ministry & Courage", false,
+            "A cherub placed coals from between the wheels into the hands of the man in linen, illustrating smooth angelic cooperation as Jesus directs judgment and preaching.",
+            ["Pure Worship of Jehovah—Restored at Last! (rr), chap. 16, par. 10"],
+            "Ezekiel 10:7 shows seamless teamwork in the spirit realm between the cherub and the man in linen—reminding us that angels actively support our ministry today.",
+            "Ezekiel 10:7 hand of the one clothed in linen"),
+          makeGem("w2", 9, "Ezekiel 10:9–13", "“Wheelwork!” — Total Coordination in Jehovah’s Organization", "Pure Worship", false,
+            "The eye-filled wheels were addressed as 'Wheelwork!', emphasizing how every part of Jehovah’s celestial chariot moves in unified, alert harmony.",
+            ["Pure Worship of Jehovah—Restored at Last! (rr), chap. 1, pars. 17–19", "Insight on the Scriptures (it-2), 'Wheel'"],
+            "Ezekiel 10:13 calls the wheels 'Wheelwork!'—highlighting unity and coordination. Cooperating harmoniously with congregation direction keeps us in step with Jehovah’s chariot.",
+            "Ezekiel 10:13 wheelwork"),
+          makeGem("w2", 10, "Ezekiel 10:14", "The Face of a Cherub, a Man, a Lion, and an Eagle", "Historical/Cultural Context", false,
+            "Here Ezekiel refers to the bull’s face (seen in 1:10) as 'the face of a cherub,' highlighting the mighty strength characteristic of cherubic spirit creatures.",
+            ["Insight on the Scriptures (it-1), 'Cherub'", "Pure Worship of Jehovah—Restored at Last! (rr), chap. 1, par. 13"],
+            "Comparing Ezekiel 10:14 with 1:10 shows 'the face of a cherub' corresponds to the powerful bull—reminding us of the immense strength of Jehovah’s angelic servants.",
+            "Ezekiel 10:14 face of a cherub"),
+          makeGem("w2", 11, "Ezekiel 10:18, 19", "Jehovah’s Glory Departed Gradually From the Temple", "Jehovah's Qualities", false,
+            "Jehovah’s glory moved in stages—from inner sanctuary to threshold to east gate—before departing, showing Jehovah is patient and reluctant to withdraw his blessing.",
+            ["Pure Worship of Jehovah—Restored at Last! (rr), chap. 5, pars. 18–20"],
+            "In Ezekiel 10:18, 19, Jehovah’s glory left the temple step by step rather than abruptly. This illustrates Jehovah’s patience—giving people ample opportunity to repent.",
+            "Ezekiel 10:18 19 glory of Jehovah departed"),
+          makeGem("w2", 12, "Ezekiel 10:20–22", "Recognizing the Same Cherubs From the River Chebar", "Pure Worship", false,
+            "Ezekiel recognized the cherubs at Jerusalem’s temple as the exact same living creatures seen by the Chebar River in Babylon—confirming one unified heavenly organization everywhere.",
+            ["Pure Worship of Jehovah—Restored at Last! (rr), chap. 1, par. 11"],
+            "Ezekiel 10:20 confirms the cherubs in Jerusalem were the same ones Ezekiel saw in Babylon—reminding us that Jehovah’s organization is completely united worldwide.",
+            "Ezekiel 10:20 river Chebar")
+        ]
+      },
+      {
+        id: "2027-01-04",
+        dateLabel: "January 4–10, 2027",
+        reading: "Ezekiel 11–12",
+        focus: "A Sanctuary in Exile, A Heart of Flesh & Exile Enactments",
+        workbookPrompt: "How did Jehovah comfort faithful exiles in Babylon, and what do Ezekiel’s exile enactments teach us?",
+        wolBookQuery: "Ezekiel 11-12",
+        pubQuery: "Pure Worship chapter 7 Ezekiel 11 12 sanctuary heart of flesh",
+        videoQuery: "Ezekiel 11 heart of flesh pure worship",
+        gems: [
+          makeGem("w3", 1, "Ezekiel 11:1–4", "“This City Is the Cooking Pot, and We Are the Meat”", "Historical/Cultural Context", false,
+            "Confident leaders in Jerusalem claimed thick city walls would protect them like meat inside a cooking pot, while exiles were discarded scraps. Jehovah reversed their boast.",
+            ["Pure Worship of Jehovah—Restored at Last! (rr), chap. 7, pars. 3–5", "Insight on the Scriptures (it-2), 'Pot'"],
+            "In Ezekiel 11:3, Jerusalem’s leaders felt safe behind city walls. Trusting human walls or institutions instead of obeying Jehovah always proves to be an illusion.",
+            "Ezekiel 11:3 cooking pot and we are the meat"),
+          makeGem("w3", 2, "Ezekiel 11:5–12", "“I Know What Comes Into Your Mind”", "Jehovah's Qualities", false,
+            "Jehovah’s spirit declared, 'I know what comes into your mind,' exposing corrupt princes’ violent schemes and confirming that Jehovah searches every heart.",
+            ["Pure Worship of Jehovah—Restored at Last! (rr), chap. 7, par. 5"],
+            "Ezekiel 11:5 reminds us that Jehovah knows every thought entering our mind. Knowing this motivates us to keep our inner motives and thoughts clean.",
+            "Ezekiel 11:5 know what comes into your mind"),
+          makeGem("w3", 3, "Ezekiel 11:14–16", "“I Will Become for Them a Sanctuary for a Little While”", "Workbook Featured", true,
+            "Separated from Jerusalem’s temple, faithful exiles in Babylon feared being cut off. Jehovah assured them He Himself would be their 'sanctuary,' hearing their prayers and blessing their worship.",
+            ["Pure Worship of Jehovah—Restored at Last! (rr), chap. 7, pars. 6–8", "The Watchtower, w20.02 p. 22", "JW.org Video: 'Faithful Under Ban'"],
+            "Ezekiel 11:16 brings comfort whenever illness, travel, or restrictions keep us from the Kingdom Hall: Jehovah Himself becomes a 'sanctuary' to us wherever we worship him.",
+            "Ezekiel 11:16 sanctuary for a little while"),
+          makeGem("w3", 4, "Ezekiel 11:17–20", "Replacing a Heart of Stone With a Heart of Flesh", "Jehovah's Qualities", false,
+            "Jehovah promised to remove his people’s hard 'heart of stone' and give them a soft, responsive 'heart of flesh' able to love his statutes. His spirit still softens hearts today.",
+            ["Pure Worship of Jehovah—Restored at Last! (rr), chap. 7, pars. 9–11", "Draw Close to Jehovah (cl), chap. 24"],
+            "Ezekiel 11:19 reminds us that no one is beyond change—with Jehovah’s help, even a hard 'heart of stone' can become a responsive 'heart of flesh' that loves doing God’s will.",
+            "Ezekiel 11:19 heart of flesh"),
+          makeGem("w3", 5, "Ezekiel 11:22–25", "Glory Paused East of the City — Sharing Comfort", "Pure Worship", false,
+            "As Jehovah’s glory rose above the mountain east of Jerusalem, Ezekiel returned in vision to Babylon and promptly shared all Jehovah had shown him to comfort fellow exiles.",
+            ["Pure Worship of Jehovah—Restored at Last! (rr), chap. 5, par. 20 & chap. 7, par. 12"],
+            "In Ezekiel 11:25, Ezekiel promptly shared everything Jehovah had revealed with the exiles. Sharing encouraging gems from personal study strengthens the whole congregation.",
+            "Ezekiel 11:23 25 mountain to the east of the city"),
+          makeGem("w3", 6, "Ezekiel 12:1–6", "Packing Exile Luggage Before Unseeing Eyes", "Ministry & Courage", false,
+            "Even though listeners had 'eyes to see, but they do not see,' Ezekiel packed his exile bag openly—showing we keep preaching faithfully regardless of spiritual dullness around us.",
+            ["Pure Worship of Jehovah—Restored at Last! (rr), chap. 6, par. 5"],
+            "Ezekiel 12:2, 3 shows Ezekiel acting out a clear warning before people who had eyes yet refused to see. Persistent preaching helps reach honesthearted ones who later wake up.",
+            "Ezekiel 12:2 3 luggage for exile"),
+          makeGem("w3", 7, "Ezekiel 12:7–12", "Digging Through the Wall at Twilight — Zedekiah’s Flight", "Prophetic Insight", false,
+            "Digging through a mud-brick wall at twilight with covered face dramatized King Zedekiah trying to escape in the dark, getting captured, and being blinded before seeing Babylon.",
+            ["Pure Worship of Jehovah—Restored at Last! (rr), chap. 6, par. 5", "Insight on the Scriptures (it-2), 'Zedekiah'"],
+            "In Ezekiel 12:5–12, Ezekiel’s reenactment foretold King Zedekiah’s failed escape in detail, proving no ruler can outrun Jehovah’s word.",
+            "Ezekiel 12:5 12 dig through the wall"),
+          makeGem("w3", 8, "Ezekiel 12:13", "“He Will Be Brought to Babylon... Yet He Will Not See It”", "Prophetic Insight", false,
+            "Saying Zedekiah would go to Babylon yet never see it sounded paradoxical until he was blinded at Riblah before being brought to Babylon in chains (Jer. 39:7).",
+            ["Insight on the Scriptures (it-2), 'Zedekiah'", "All Scripture Is Inspired of God and Beneficial (si)"],
+            "Ezekiel 12:13 foretold that Zedekiah would be taken to Babylon yet never see it—fulfilled when he was blinded first. Bible prophecies always prove completely accurate.",
+            "Ezekiel 12:13 he will not see it"),
+          makeGem("w3", 9, "Ezekiel 12:21–25", "“There Will No Longer Be Any Delay!”", "Practical Lesson", false,
+            "Scoffers claimed visions came to nothing, much like modern ridiculers (2 Pet. 3:3, 4). Jehovah answered that whatever word He speaks will be done without delay.",
+            ["The Watchtower, w15 8/15 p. 16 — 'Keep in Expectation!'"],
+            "Ezekiel 12:25 counters modern scoffers: Jehovah guarantees that when his appointed day arrives, his word 'will be done without delay.'",
+            "Ezekiel 12:25 without delay"),
+          makeGem("w3", 10, "Ezekiel 12:26–28", "“The Vision He Sees Is for Many Years From Now”", "Practical Lesson", false,
+            "Assuming fulfillment was far in the future bred procrastination. Treating God’s warnings as urgent now protects us from spiritual complacency.",
+            ["The Watchtower, w07 7/1 p. 13"],
+            "Ezekiel 12:27 warns against thinking prophecy is 'for the distant future.' Serving Jehovah with urgency today is wiser than putting off spiritual goals.",
+            "Ezekiel 12:27 distant future"),
+          makeGem("w3", 11, "Ezekiel 12:14–16", "Scattering Helpers to the Winds While Sparing a Few", "Prophetic Insight", false,
+            "Zedekiah’s attendants and forces would be scattered, yet Jehovah would leave a small number from the sword and famine to recount their detestable deeds among the nations.",
+            ["The Watchtower, w07 7/1 p. 12–13"],
+            "Ezekiel 12:16 shows that even after scattering, Jehovah left a few who could acknowledge his justice—reminding us that humble recognition of God’s standards is vital.",
+            "Ezekiel 12:16 a few of them"),
+          makeGem("w3", 12, "Ezekiel 12:17–20", "Eating Bread With Trembling & Drinking Water in Dismay", "Historical/Cultural Context", false,
+            "Ezekiel ate and drank with visible trembling to picture the terror of Jerusalem’s residents as their land was stripped of fullness because of violence.",
+            ["Pure Worship of Jehovah—Restored at Last! (rr), chap. 6, par. 5"],
+            "In Ezekiel 12:18, 19, eating with trembling showed how dread would replace false confidence when violence brought judgment.",
+            "Ezekiel 12:18 19 eating with trembling")
+        ]
+      },
+      {
+        id: "2027-01-11",
+        dateLabel: "January 11–17, 2027",
+        reading: "Ezekiel 13–14",
+        focus: "False Prophets Exposed & Wholehearted Devotion Required",
+        workbookPrompt: "What warning does Ezekiel 13 give against false teachers, and what does Ezekiel 14 say about idols in the heart?",
+        wolBookQuery: "Ezekiel 13-14",
+        pubQuery: "Pure Worship Ezekiel 13 14 whitewashed wall idols in heart",
+        videoQuery: "Ezekiel 14 idols in heart pure worship",
+        gems: [
+          makeGem("w4", 1, "Ezekiel 13:1–9", "False Prophets Like Foxes Among Ruins", "Pure Worship", false,
+            "Self-appointed prophets spoke comforting lies ('Jehovah declares,' when He had not sent them), acting like foxes burrowing into weakened walls instead of repairing defenses.",
+            ["Insight on the Scriptures (it-1), 'Fox'", "The Watchtower, w07 7/1 p. 13"],
+            "In Ezekiel 13:4, 5, false prophets were like 'foxes among the ruins,' weakening rather than building up. We always test teachings against God’s written Word.",
+            "Ezekiel 13:4 5 foxes among the ruins"),
+          makeGem("w4", 2, "Ezekiel 13:10–16", "Whitewashing a Flimsy Partition Wall With Plaster", "Workbook Featured", true,
+            "False prophets cried 'Peace!' when there was no peace—like whitewashing a shaky wall so it looks solid until a torrential storm washes it away.",
+            ["The Watchtower, w07 7/1 p. 13", "Insight on the Scriptures (it-2), 'Plaster'"],
+            "Ezekiel 13:10 compares false peace messages to whitewashing a flimsy wall. Rather than wanting flattering words, we value honest Bible counsel that builds storm-proof faith.",
+            "Ezekiel 13:10 whitewashing it with plaster"),
+          makeGem("w4", 3, "Ezekiel 13:17–23", "Women Sewing Magic Charms & Hunting Souls", "Historical/Cultural Context", false,
+            "False prophetesses used superstitious charms and veils to manipulate people, discouraging the righteous and emboldening the wicked. Jehovah exposed their deception.",
+            ["Insight on the Scriptures (it-1), 'Charm'", "The Watchtower, w07 7/1 p. 13"],
+            "Ezekiel 13:18–22 shows how superstition and manipulation harm people spiritually. Relying on Jehovah’s Word rather than charms or omens keeps us safe.",
+            "Ezekiel 13:18 21 magic charms"),
+          makeGem("w4", 4, "Ezekiel 14:1–5", "Setting Up Disgusting Idols Right in One’s Heart", "Practical Lesson", false,
+            "Elders came to inquire of Jehovah while harboring 'disgusting idols' in their hearts. Jehovah refused to be inquired of by those holding secret devotion to idols.",
+            ["Pure Worship of Jehovah—Restored at Last! (rr), chap. 5, par. 10", "The Watchtower, w17.08 p. 5"],
+            "Ezekiel 14:3 warns about setting up idols 'in their heart.' Even without physical statues, letting money, pride, or desires rival Jehovah blocks our bond with him.",
+            "Ezekiel 14:3 idols in their heart"),
+          makeGem("w4", 5, "Ezekiel 14:6–8", "“Repent and Turn Away From Your Disgusting Idols”", "Pure Worship", false,
+            "Jehovah’s call was clear: repent, turn away from idols and every detestable practice, and turn your faces back to pure worship.",
+            ["Pure Worship of Jehovah—Restored at Last! (rr), chap. 5, par. 10"],
+            "Ezekiel 14:6 calls for decisive repentance—turning away from idols and turning back to Jehovah with a clean heart.",
+            "Ezekiel 14:6 repent and turn away"),
+          makeGem("w4", 6, "Ezekiel 14:9–11", "Deceived Prophets & Becoming Jehovah’s People", "Prophetic Insight", false,
+            "Jehovah allowed deceiving prophets to be exposed in ruin so Israel would stop straying and truly become His people while He became their God.",
+            ["The Watchtower, w07 7/1 p. 13"],
+            "Ezekiel 14:11 shows the goal of discipline: that we 'may no longer stray from following me' and truly remain Jehovah’s people.",
+            "Ezekiel 14:11 no longer stray"),
+          makeGem("w4", 7, "Ezekiel 14:12–14", "Noah, Daniel, and Job — Righteousness Saves Only Themselves", "Jehovah's Qualities", false,
+            "Even if three famously righteous men—Noah, Daniel, and Job—were in the land, their righteousness could rescue only themselves, not unrepentant sons or daughters.",
+            ["The Watchtower, w07 7/1 p. 13", "Insight on the Scriptures (it-1), 'Daniel'"],
+            "Ezekiel 14:14, 20 highlights Noah, Daniel, and Job: each person’s own faith and integrity before Jehovah is personal and cannot simply be borrowed from family.",
+            "Ezekiel 14:14 Noah, Daniel, and Job"),
+          makeGem("w4", 8, "Ezekiel 14:15–20", "Four Severe Judgments — Wild Beasts, Famine, Sword, Pestilence", "Prophetic Insight", false,
+            "Jehovah explained that whether He sent wild beasts, famine, sword, or pestilence, righteous individuals would deliver their own lives through integrity.",
+            ["The Watchtower, w07 7/1 p. 13"],
+            "Ezekiel 14:20 reassures us that in any judgment, Jehovah knows and preserves those who walk in integrity before him.",
+            "Ezekiel 14:20 deliver their own lives"),
+          makeGem("w4", 9, "Ezekiel 14:21–23", "Survivors Bringing Comfort When Seeing Jehovah’s Justice", "Practical Lesson", false,
+            "Even when Jehovah sent all four judgments against Jerusalem, surviving exiles brought out would show that Jehovah had a righteous reason for all He did—bringing comfort.",
+            ["Pure Worship of Jehovah—Restored at Last! (rr), chap. 6, par. 15"],
+            "Ezekiel 14:22, 23 shows that seeing the clear reason behind Jehovah’s actions brings genuine comfort and strengthens trust in his justice.",
+            "Ezekiel 14:23 comfort to you"),
+          makeGem("w4", 10, "Ezekiel 13:6", "“They Kept Waiting for a Word to Be Fulfilled”", "Prophetic Insight", false,
+            "False prophets spoke empty predictions and hoped something might happen by chance, whereas Jehovah’s word always comes true by His power.",
+            ["The Watchtower, w07 7/1 p. 13"],
+            "Ezekiel 13:6 contrasts wishful guessing by false prophets with Jehovah’s sure word, which never fails.",
+            "Ezekiel 13:6 waiting for a word"),
+          makeGem("w4", 11, "Ezekiel 13:14", "Tearing Down the Whitewashed Wall to Its Foundation", "Practical Lesson", false,
+            "Jehovah declared He would demolish the whitewashed wall down to its foundation, exposing the hidden stones underneath—showing superficial appearances cannot survive testing.",
+            ["Insight on the Scriptures (it-2), 'Plaster'"],
+            "Ezekiel 13:14 reminds us that anything built on a weak foundation will be exposed; building faith on Bible truth keeps us secure.",
+            "Ezekiel 13:14 down to its foundation"),
+          makeGem("w4", 12, "Ezekiel 14:7, 8", "Setting His Face Against Those Who Separate From Jehovah", "Pure Worship", false,
+            "Anyone who separates from following Jehovah and sets up idols in their heart faces Jehovah’s firm opposition so they serve as a warning sign.",
+            ["Pure Worship of Jehovah—Restored at Last! (rr), chap. 5, par. 10"],
+            "Ezekiel 14:7, 8 underscores how serious it is to drift from Jehovah while holding onto worldly attachments.",
+            "Ezekiel 14:7 8 separate from following me")
+        ]
+      },
+      {
+        id: "2027-01-18",
+        dateLabel: "January 18–24, 2027",
+        reading: "Ezekiel 15–16",
+        focus: "The Useless Vine Wood & Jehovah’s Covenant Faithfulness",
+        workbookPrompt: "What lesson does the illustration of grapevine wood in Ezekiel 15 teach, and how does Ezekiel 16 highlight Jehovah’s loyal love?",
+        wolBookQuery: "Ezekiel 15-16",
+        pubQuery: "Pure Worship Ezekiel 15 16 useless vine covenant love",
+        videoQuery: "Ezekiel 16 covenant loyal love",
+        gems: [
+          makeGem("w5", 1, "Ezekiel 15:1–5", "Grapevine Wood Is Not Even Good for a Peg", "Historical/Cultural Context", false,
+            "Grapevine wood is crooked, knotty, and soft—unfit for building timber or even hanging a single peg. Once Jerusalem proved unfaithful spiritually, it lost its purpose and was fit only for fuel.",
+            ["Insight on the Scriptures (it-2), 'Vine'", "The Watchtower, w07 7/1 p. 13"],
+            "In Ezekiel 15:2–5, grapevine wood wasn’t even good enough for a peg. Our usefulness to Jehovah depends on remaining spiritually faithful and fruitful.",
+            "Ezekiel 15:2 5 wood of the grapevine"),
+          makeGem("w5", 2, "Ezekiel 15:6–8", "Consumed From Fire at One End to Fire at the Other", "Prophetic Insight", false,
+            "Even though parts of Judah had already suffered earlier blows, fire from both ends would consume the unfaithful city because they committed acts of unfaithfulness.",
+            ["The Watchtower, w07 7/1 p. 13"],
+            "Ezekiel 15:7, 8 shows that persistent unfaithfulness leads to inescapable judgment when Jehovah’s patience ends.",
+            "Ezekiel 15:7 8 fire at one end"),
+          makeGem("w5", 3, "Ezekiel 16:1–7", "Rescued From Helplessness — “Live On!”", "Jehovah's Qualities", false,
+            "Jehovah pictured Jerusalem’s origins as an abandoned, helpless infant whom He compassionately cared for, saying 'Live on!' and causing her to flourish.",
+            ["Draw Close to Jehovah (cl), chap. 25", "Insight on the Scriptures (it-2), 'Jerusalem'"],
+            "Ezekiel 16:6 shows Jehovah’s tender compassion in saying 'Live on!' to a helpless infant—reminding us how generously Jehovah gives us life and spiritual blessings.",
+            "Ezekiel 16:6 live on"),
+          makeGem("w5", 4, "Ezekiel 16:8–14", "Entering a Covenant of Love & Adorning With Splendor", "Workbook Featured", true,
+            "Jehovah spread His garment over His people, entered a loving covenant with them, washed and clothed them in fine garments, and made their beauty complete through His own splendor.",
+            ["Pure Worship of Jehovah—Restored at Last! (rr), chap. 5, par. 7", "Insight on the Scriptures (it-1), 'Covenant'"],
+            "Ezekiel 16:8–14 highlights how any spiritual beauty or standing we have comes from Jehovah’s loving covenant and splendor—never from our own merit.",
+            "Ezekiel 16:8 14 my splendor upon you"),
+          makeGem("w5", 5, "Ezekiel 16:15", "“You Begged for Prostitution From Every Passerby”", "Pure Worship", false,
+            "Relying on her own beauty instead of Jehovah, Jerusalem chased foreign alliances and idols—turning covenant devotion into spiritual prostitution.",
+            ["Pure Worship of Jehovah—Restored at Last! (rr), chap. 5, par. 7"],
+            "Ezekiel 16:15 warns against letting pride in our blessings lead us away from exclusive devotion to Jehovah.",
+            "Ezekiel 16:15 trusted in your beauty"),
+          makeGem("w5", 6, "Ezekiel 16:20–22", "Sacrificing Children & Forgetting Early Days", "Practical Lesson", false,
+            "Idolatry escalated to child sacrifice and forgetting youthful days of devotion—showing how step-by-step compromise erodes moral and spiritual sensitivity.",
+            ["The Watchtower, w07 7/1 p. 13"],
+            "Ezekiel 16:20–22 shows how sliding down a slope of compromise leads to terrible practices and amnesia about Jehovah’s early kindness.",
+            "Ezekiel 16:20 22 days of your youth"),
+          makeGem("w5", 7, "Ezekiel 16:23–34", "Reversing Normal Trade — Paying Lovers Instead of Being Paid", "Historical/Cultural Context", false,
+            "Whereas ordinary prostitutes took payment, Jerusalem actually gave gifts and bribes to surrounding nations to win their favor—exposing the folly of chasing worldly alliances.",
+            ["Insight on the Scriptures (it-2), 'Prostitute'"],
+            "Ezekiel 16:33, 34 points out the irony of paying nations for favor that only brought ruin—much like compromising Bible standards for worldly approval.",
+            "Ezekiel 16:33 34 give gifts"),
+          makeGem("w5", 8, "Ezekiel 16:35–43", "Appeasing Jehovah’s Indignation Through Righteous Judgment", "Prophetic Insight", false,
+            "Jehovah exposed Jerusalem’s unfaithfulness openly and carried out judgment so she would stop her shameless idolatry.",
+            ["Pure Worship of Jehovah—Restored at Last! (rr), chap. 6, par. 10"],
+            "Ezekiel 16:42 shows that righteous judgment eventually brings relief and ends rebellion when Jehovah’s indignation is satisfied.",
+            "Ezekiel 16:42 my indignation will turn away"),
+          makeGem("w5", 9, "Ezekiel 16:44–52", "“Like Mother, Like Daughter” — Family & Peer Influence", "Practical Lesson", false,
+            "A proverb noted, 'Like mother, like daughter,' showing how easily people mirror the behavior of those around them unless they choose to follow Jehovah’s higher standard.",
+            ["The Watchtower, w07 7/1 p. 13"],
+            "Ezekiel 16:44 reminds us of the proverb 'Like mother, like daughter.' Choosing wholesome spiritual associates helps us reflect godly traits rather than bad habits.",
+            "Ezekiel 16:44 like mother, like daughter"),
+          makeGem("w5", 10, "Ezekiel 16:53–58", "Reversing Captivity & Bearing Shame", "Jehovah's Qualities", false,
+            "Jehovah promised that in due time He would reverse their captivity, even while reminding them of past shame so humility would stay deep.",
+            ["The Watchtower, w07 7/1 p. 13"],
+            "Ezekiel 16:53 shows Jehovah’s power to reverse captivity when repentance makes restoration possible.",
+            "Ezekiel 16:53 turn back their captivity"),
+          makeGem("w5", 11, "Ezekiel 16:59–61", "“I Will Remember My Covenant With You in Your Youth”", "Jehovah's Qualities", false,
+            "Even when humans break a covenant, Jehovah remembers His own covenant faithfulness and establishes an enduring covenant that brings lasting humility.",
+            ["Draw Close to Jehovah (cl), chap. 28"],
+            "Ezekiel 16:60 highlights Jehovah’s covenant faithfulness: He remembers His promises even when people fail.",
+            "Ezekiel 16:60 remember my covenant"),
+          makeGem("w5", 12, "Ezekiel 16:62, 63", "Atonement Made & Knowing That I Am Jehovah", "Pure Worship", false,
+            "Jehovah’s forgiveness and restoration lead to quiet humility—closing mouths from boastful pride—while proving He is Jehovah.",
+            ["Pure Worship of Jehovah—Restored at Last! (rr), chap. 6, par. 15"],
+            "Ezekiel 16:62, 63 shows that true forgiveness produces humble gratitude and a deeper recognition of Jehovah.",
+            "Ezekiel 16:62 63 atone for all")
+        ]
+      },
+      {
+        id: "2027-01-25",
+        dateLabel: "January 25–31, 2027",
+        reading: "Ezekiel 17–18",
+        focus: "The Two Eagles & Personal Responsibility Before God",
+        workbookPrompt: "What does Ezekiel 18 teach us about personal responsibility, repentance, and Jehovah’s view of life?",
+        wolBookQuery: "Ezekiel 17-18",
+        pubQuery: "Pure Worship Ezekiel 17 18 soul that sins two eagles",
+        videoQuery: "Ezekiel 18 delight in death repentance",
+        gems: [
+          makeGem("w6", 1, "Ezekiel 17:1–10", "The Riddle of Two Great Eagles and a Cedar Sprig", "Prophetic Insight", false,
+            "Two great eagles represented the kings of Babylon and Egypt, while the top cedar shoot pictured Judah’s royal line. Turning back to Egypt for help after swearing loyalty to Babylon brought ruin.",
+            ["Insight on the Scriptures (it-1), 'Eagle'", "The Watchtower, w07 7/1 p. 14"],
+            "In Ezekiel 17:3–10, breaking a solemn oath to Babylon by leaning on Egypt led to disaster—reminding us to honor our promises and rely on Jehovah, not political powers.",
+            "Ezekiel 17:3 10 two great eagles"),
+          makeGem("w6", 2, "Ezekiel 17:11–21", "Despising an Oath and Breaking a Covenant", "Practical Lesson", false,
+            "Jehovah treated Zedekiah’s broken oath made in God’s name as a grave breach of trust. Keeping our word—including our dedication to Jehovah—is vital.",
+            ["The Watchtower, w07 7/1 p. 14", "Insight on the Scriptures (it-2), 'Oath'"],
+            "Ezekiel 17:18, 19 shows how seriously Jehovah views breaking a solemn oath. Being a person of our word honors Jehovah.",
+            "Ezekiel 17:18 19 despised the oath"),
+          makeGem("w6", 3, "Ezekiel 17:22–24", "Planted on a High and Lofty Mountain — The Messianic Kingdom", "Prophetic Insight", false,
+            "Jehovah promised to take a tender shoot from a high cedar and plant it on a lofty mountain where it would become a majestic cedar—pointing prophetically to God’s Messianic Kingdom.",
+            ["Insight on the Scriptures (it-1), 'Cedar'", "The Watchtower, w07 7/1 p. 14"],
+            "Ezekiel 17:22, 23 points forward to Jehovah establishing a lofty, secure kingdom—a comforting reminder that God’s Kingdom rule is firmly planted.",
+            "Ezekiel 17:22 23 tender shoot high mountain"),
+          makeGem("w6", 4, "Ezekiel 18:1–4", "“The Soul That Sins — It Itself Will Die”", "Practical Lesson", false,
+            "Answering a fatalistic proverb, Jehovah affirmed that every individual soul is accountable before Him for his or her own conduct.",
+            ["The Watchtower, w07 7/1 p. 14", "Insight on the Scriptures (it-2), 'Soul'"],
+            "Ezekiel 18:4 makes personal accountability crystal clear: each of us answers to Jehovah for our own choices.",
+            "Ezekiel 18:4 soul that sins"),
+          makeGem("w6", 5, "Ezekiel 18:5–9", "Characteristics of a Righteous, Upright Person", "Practical Lesson", false,
+            "Ezekiel listed practical marks of righteousness: treating others fairly, respecting marriage, avoiding oppression and extortion, and walking in Jehovah’s statutes.",
+            ["The Watchtower, w07 7/1 p. 14"],
+            "Ezekiel 18:5–9 gives concrete, everyday examples of what upright conduct looks like in family life, business, and relationships.",
+            "Ezekiel 18:5 9 righteous and does what is right"),
+          makeGem("w6", 6, "Ezekiel 18:10–13", "A Violent Son Not Following a Righteous Father", "Practical Lesson", false,
+            "Even if a father was upright, a son who turns to violence, idolatry, or oppression bears his own guilt—showing good family training must be personally embraced.",
+            ["The Watchtower, w07 7/1 p. 14"],
+            "Ezekiel 18:10–13 shows that godly upbringing doesn’t automatically save someone who chooses wrongdoing; each person makes their own choice.",
+            "Ezekiel 18:10 13 violent son"),
+          makeGem("w6", 7, "Ezekiel 18:19–22", "A Son Does Not Bear Guilt for a Father’s Error", "Jehovah's Qualities", false,
+            "If a son turns away from his father’s sins and practices justice, he will not die for his father’s guilt—and a righteous person’s past transgressions are not held against them when they repent.",
+            ["Draw Close to Jehovah (cl), chap. 26"],
+            "Ezekiel 18:20–22 highlights Jehovah’s fairness: children aren’t condemned for parents’ sins, and sincere repentance wipes past errors away.",
+            "Ezekiel 18:20 22 transgressions will not be remembered"),
+          makeGem("w6", 8, "Ezekiel 18:23", "“Do I Take Any Pleasure at All in the Death of a Wicked Person?”", "Workbook Featured", true,
+            "Jehovah asks plainly whether He delights in a wicked person’s death—answering 'No! Rather, that someone should turn away from his way and keep living!'",
+            ["Draw Close to Jehovah (cl), chap. 25", "The Watchtower, w13 11/15 p. 14", "JW.org Video: 'Jehovah Wants People to Repent'"],
+            "Ezekiel 18:23 reveals Jehovah’s heart: He takes no pleasure in the destruction of the wicked, but earnestly wants people to repent and live.",
+            "Ezekiel 18:23 pleasure at all in the death"),
+          makeGem("w6", 9, "Ezekiel 18:24", "Warning Against Turning Back From Righteousness", "Pure Worship", false,
+            "If a righteous person turns back to unrighteousness, their former righteous acts will not be remembered as a pass for wrongdoing.",
+            ["The Watchtower, w07 7/1 p. 14"],
+            "Ezekiel 18:24 reminds us that faithful endurance must continue; past good deeds don’t excuse turning back to unrighteousness.",
+            "Ezekiel 18:24 turns back from his righteousness"),
+          makeGem("w6", 10, "Ezekiel 18:25–29", "“Is It My Way That Is Unfair? Are Not Your Ways Unfair?”", "Jehovah's Qualities", false,
+            "When people accused Jehovah of being unfair, He turned the question back on them—showing His standards are always just while human attitudes are often warped.",
+            ["The Watchtower, w07 7/1 p. 14"],
+            "Ezekiel 18:25 reminds us never to second-guess Jehovah’s justice; His way is always right.",
+            "Ezekiel 18:25 my way that is unfair"),
+          makeGem("w6", 11, "Ezekiel 18:30", "“Repent and Turn Away From All Your Transgressions”", "Practical Lesson", false,
+            "Jehovah urged each person to repent and turn away from transgressions so sin would not become a stumbling block bringing ruin.",
+            ["The Watchtower, w07 7/1 p. 14"],
+            "Ezekiel 18:30 urges us to turn away from anything that could become a stumbling block to our relationship with Jehovah.",
+            "Ezekiel 18:30 stumbling block bringing you to ruin"),
+          makeGem("w6", 12, "Ezekiel 18:31, 32", "“Make for Yourselves a New Heart and a New Spirit”", "Pure Worship", false,
+            "Jehovah called on His people to cast off transgressions, form a new heart and spirit, and choose life rather than dying.",
+            ["The Watchtower, w07 7/1 p. 14"],
+            "Ezekiel 18:31, 32 appeals to us to cultivate a fresh, willing heart and choose the path of life that Jehovah offers.",
+            "Ezekiel 18:31 32 new heart and a new spirit")
+        ]
+      },
+      {
+        id: "2027-02-01",
+        dateLabel: "February 1–7, 2027",
+        reading: "Ezekiel 19–20",
+        focus: "Dirge for Israel’s Rulers & Jehovah’s Long-Suffering Mercy",
+        workbookPrompt: "How does Ezekiel 20 highlight Jehovah’s patience for the sake of His name?",
+        wolBookQuery: "Ezekiel 19-20",
+        pubQuery: "Pure Worship Ezekiel 19 20 for the sake of my name",
+        videoQuery: "Ezekiel 20 for the sake of my name",
+        gems: [
+          makeGem("w7", 1, "Ezekiel 19:1–9", "A Dirge Over Lionesses and Young Lions", "Historical/Cultural Context", false,
+            "Ezekiel sang a funeral dirge using lion imagery for Judah’s kings (such as Jehoahaz and Jehoiachin), whose pride and violence led to captivity in Egypt and Babylon.",
+            ["Insight on the Scriptures (it-2), 'Lion'", "The Watchtower, w07 7/1 p. 14"],
+            "Ezekiel 19:1–9 uses a dirge over lion-like rulers to show how abusive leadership ends in captivity.",
+            "Ezekiel 19:1 9 dirge lionesses"),
+          makeGem("w7", 2, "Ezekiel 19:10–14", "A Vine Transplanted Into the Wilderness", "Prophetic Insight", false,
+            "Once a flourishing vine planted beside abundant waters, Judah’s royal line was uprooted and burned by fire because it produced no strong scepter of righteous rule.",
+            ["The Watchtower, w07 7/1 p. 14"],
+            "Ezekiel 19:10–14 pictures a once-thriving vine uprooted when it failed to bear right fruit.",
+            "Ezekiel 19:10 14 vine in your blood"),
+          makeGem("w7", 3, "Ezekiel 20:1–4", "Confronting Elders Who Came With Idols in Heart", "Pure Worship", false,
+            "Again elders came to ask Jehovah for guidance while clinging to idolatry. Jehovah recounted Israel’s history from Egypt to show their long pattern of rebellion.",
+            ["The Watchtower, w07 7/1 p. 14"],
+            "Ezekiel 20:1–4 reminds us that coming to worship while holding onto idolatry is futile.",
+            "Ezekiel 20:1 4 inquire of me"),
+          makeGem("w7", 4, "Ezekiel 20:5–9", "Refraining for the Sake of Jehovah’s Name in Egypt", "Workbook Featured", true,
+            "Even when Israel worshipped Egyptian idols, Jehovah held back from destroying them 'for the sake of my name' so His great name would not be profaned before the nations.",
+            ["Pure Worship of Jehovah—Restored at Last! (rr), chap. 1, par. 22", "Insight on the Scriptures (it-2), 'Name'"],
+            "Ezekiel 20:9 shows Jehovah acting 'for the sake of my name' so His reputation wouldn’t be profaned. Sanctifying Jehovah’s name is central to everything He does.",
+            "Ezekiel 20:9 for the sake of my name"),
+          makeGem("w7", 5, "Ezekiel 20:10–12", "Giving Statutes and Sabbaths as a Sign", "Historical/Cultural Context", false,
+            "Jehovah gave Israel His statutes and Sabbath observance—bringing life to those who kept them—as a sign that Jehovah was the One sanctifying them.",
+            ["Insight on the Scriptures (it-2), 'Sabbath'", "The Watchtower, w07 7/1 p. 14"],
+            "Ezekiel 20:11, 12 shows that Jehovah’s laws and rest provisions were designed to give life and identify His people as set apart.",
+            "Ezekiel 20:11 12 statutes that a man may live"),
+          makeGem("w7", 6, "Ezekiel 20:13–17", "Mercy Repeatedly Shown in the Wilderness", "Jehovah's Qualities", false,
+            "Though the wilderness generation rebelled against His laws and Sabbaths, Jehovah restrained His wrath and did not wipe them out completely.",
+            ["Draw Close to Jehovah (cl), chap. 25"],
+            "Ezekiel 20:17 highlights Jehovah’s restraint in the wilderness—showing how patient He is even when tested repeatedly.",
+            "Ezekiel 20:17 spared them from destruction"),
+          makeGem("w7", 7, "Ezekiel 20:18–22", "Warning the Next Generation Not to Repeat Past Errors", "Practical Lesson", false,
+            "Jehovah urged the younger generation not to walk in their ancestors’ statutes or defile themselves with idols, but to walk in Jehovah’s statutes.",
+            ["The Watchtower, w07 7/1 p. 14"],
+            "Ezekiel 20:18, 19 invites each new generation to choose Jehovah’s statutes personally rather than repeating past mistakes.",
+            "Ezekiel 20:18 19 walk in my statutes"),
+          makeGem("w7", 8, "Ezekiel 20:23–26", "Scattering Among the Nations & Allowing Defiling Offerings", "Prophetic Insight", false,
+            "Jehovah swore He would scatter them among nations for rebellion and let stubborn idolaters experience the bitter fruit of their own offerings.",
+            ["The Watchtower, w07 7/1 p. 14"],
+            "Ezekiel 20:25, 26 shows how stubbornly choosing false practices leads to bitter consequences.",
+            "Ezekiel 20:25 26 scatter them among the nations"),
+          makeGem("w7", 9, "Ezekiel 20:27–32", "“We Will Be Like the Nations” — Resisting Assimilation", "Pure Worship", false,
+            "The people said, 'We will be like the nations,' wanting to blend in with idolatrous neighbors. Jehovah declared He would rule over them with a strong hand.",
+            ["Pure Worship of Jehovah—Restored at Last! (rr), chap. 6, par. 11"],
+            "Ezekiel 20:32 warns against wanting to 'be like the nations.' Staying distinct as Jehovah’s servants protects our spiritual life.",
+            "Ezekiel 20:32 be like the nations"),
+          makeGem("w7", 10, "Ezekiel 20:33–38", "Bringing Into the Wilderness of the Peoples to Purge Rebels", "Prophetic Insight", false,
+            "Jehovah pictured gathering His people into a 'wilderness of the peoples' to sift out rebels and bring loyal ones back into covenant relationship.",
+            ["Pure Worship of Jehovah—Restored at Last! (rr), chap. 9"],
+            "Ezekiel 20:34–37 shows Jehovah’s firm yet purposeful care in purging rebellion and gathering loyal worshippers.",
+            "Ezekiel 20:34 37 wilderness of the peoples"),
+          makeGem("w7", 11, "Ezekiel 20:39–42", "Serving Jehovah on His Holy Mountain", "Pure Worship", false,
+            "After purging idols, Jehovah looked forward to His people offering acceptable sacrifices and serving Him on His 'holy mountain'—a picture of restored pure worship.",
+            ["Pure Worship of Jehovah—Restored at Last! (rr), chap. 9"],
+            "Ezekiel 20:40 points to pure worship restored on Jehovah’s 'holy mountain,' where loyal service brings joy.",
+            "Ezekiel 20:40 holy mountain"),
+          makeGem("w7", 12, "Ezekiel 20:43, 44", "Loathing Yourselves for Past Ways & Knowing Jehovah", "Practical Lesson", false,
+            "Remembering past unfaithfulness with genuine regret—rather than pride—helps people recognize Jehovah’s mercy when He acts for His name’s sake.",
+            ["The Watchtower, w07 7/1 p. 14"],
+            "Ezekiel 20:43, 44 shows that humble self-reflection accompanies true appreciation of Jehovah’s mercy.",
+            "Ezekiel 20:43 44 remember your ways")
+        ]
+      },
+      {
+        id: "2027-02-08",
+        dateLabel: "February 8–14, 2027",
+        reading: "Ezekiel 21–22",
+        focus: "Jehovah’s Drawn Sword & Exposing Lawlessness in Jerusalem",
+        workbookPrompt: "What do the drawn sword in Ezekiel 21 and the list of sins in Ezekiel 22 teach us about Jehovah’s standards?",
+        wolBookQuery: "Ezekiel 21-22",
+        pubQuery: "Pure Worship Ezekiel 21 22 drawn sword bloodshed",
+        videoQuery: "Ezekiel 22 stand in the gap pure worship",
+        gems: [
+          makeGem("w8", 1, "Ezekiel 21:1–5", "A Sword Unsheathed Against the South and North", "Prophetic Insight", false,
+            "Ezekiel groaned deeply as Jehovah announced a sword drawn from its sheath—polishing and sharpening it to strike down both righteous and wicked in the land.",
+            ["The Watchtower, w07 7/1 p. 14", "Insight on the Scriptures (it-2), 'Sword'"],
+            "Ezekiel 21:1–5 pictures a drawn, sharpened sword executing decisive judgment—reminding us how seriously Jehovah views widespread corruption.",
+            "Ezekiel 21:3 5 drawn my sword"),
+          makeGem("w8", 2, "Ezekiel 21:6–13", "Groaning With a Broken Heart Before Onlookers", "Ministry & Courage", false,
+            "Ezekiel groaned visibly with a breaking heart so onlookers would see the sobering reality of coming calamity, not take it lightly.",
+            ["The Watchtower, w07 7/1 p. 14"],
+            "Ezekiel 21:6, 7 shows Ezekiel groaning with a broken heart—reflecting genuine sorrow rather than harshness when warning of judgment.",
+            "Ezekiel 21:6 7 groan with a breaking heart"),
+          makeGem("w8", 3, "Ezekiel 21:14–17", "Clapping Hands Together & Slapping the Thigh", "Historical/Cultural Context", false,
+            "Clapping hands and slapping the thigh expressed intense dismay and resolved execution as Jehovah’s sword swung repeatedly.",
+            ["Insight on the Scriptures (it-1), 'Attitudes and Gestures'"],
+            "Ezekiel 21:14, 17 uses dramatic gestures to show how thorough and unstoppable Jehovah’s judgment would be.",
+            "Ezekiel 21:14 17 clap your hands together"),
+          makeGem("w8", 4, "Ezekiel 21:18–23", "Divination at the Crossroad — Babylon Marches on Jerusalem", "Prophetic Insight", false,
+            "At a fork in the road toward Jerusalem and Rabbah, the king of Babylon used divination (arrows, teraphim, liver inspection) and chose Jerusalem—while Jehovah directed the outcome.",
+            ["Insight on the Scriptures (it-1), 'Divination'", "The Watchtower, w07 7/1 p. 14"],
+            "Ezekiel 21:21, 22 shows Babylon using divination at a crossroad, yet Jehovah’s purpose moved events forward to fulfill His word.",
+            "Ezekiel 21:21 22 crossroad divination"),
+          makeGem("w8", 5, "Ezekiel 21:25–27", "Removing the Turban and Lifting Off the Crown", "Prophetic Insight", false,
+            "Jehovah declared Zedekiah’s royal turban and crown would be removed—'A ruin, a ruin, a ruin I will make it'—until the One with the legal right arrived (fulfilled in Jesus Christ).",
+            ["Insight on the Scriptures (it-1), 'Crown'", "The Watchtower, w07 7/1 p. 14"],
+            "Ezekiel 21:26, 27 foretold the overturning of Jerusalem’s earthly throne until the rightful heir, Jesus Christ, receives Kingdom authority.",
+            "Ezekiel 21:26 27 legal right"),
+          makeGem("w8", 6, "Ezekiel 21:28–32", "Judgment on Ammon for Mocking Israel", "Prophetic Insight", false,
+            "Ammon’s sword was also judged for gloating over Jerusalem’s downfall—showing Jehovah holds surrounding nations accountable for malicious glee.",
+            ["The Watchtower, w07 7/1 p. 14"],
+            "Ezekiel 21:28–30 warns against gloating over others’ trouble; Jehovah judges malicious joy too.",
+            "Ezekiel 21:28 30 sons of Ammon"),
+          makeGem("w8", 7, "Ezekiel 22:1–5", "“Will You Bring to Trial the City of Bloodshed?”", "Practical Lesson", false,
+            "Jerusalem had become a 'city of bloodshed' filled with idols and defilement, making itself a byword and mockery among the nations.",
+            ["The Watchtower, w07 7/1 p. 14"],
+            "Ezekiel 22:2, 4 shows how shedding blood and practicing idolatry bring deep shame on a city and its people.",
+            "Ezekiel 22:2 4 city of bloodshed"),
+          makeGem("w8", 8, "Ezekiel 22:6–12", "Catalog of Moral & Social Sins Inside the City", "Practical Lesson", false,
+            "Ezekiel listed dishonoring parents, exploiting foreigners, mistreating orphans and widows, profaning Sabbaths, slander, sexual immorality, and greed.",
+            ["The Watchtower, w07 7/1 p. 14"],
+            "Ezekiel 22:6–12 lists practical sins—from dishonoring parents and exploiting the vulnerable to greed—reminding us to guard our conduct in every area.",
+            "Ezekiel 22:6 12 dishonored father and mother"),
+          makeGem("w8", 9, "Ezekiel 22:13–16", "Clapping Hands Over Dishonest Gain & Scattering", "Pure Worship", false,
+            "Jehovah struck His hands together over dishonest profit and bloodshed, scattering the people so they would be profaned among the nations and know He is Jehovah.",
+            ["The Watchtower, w07 7/1 p. 14"],
+            "Ezekiel 22:13–15 shows that profit gained through injustice and violence cannot stand before Jehovah.",
+            "Ezekiel 22:13 15 dishonest profit"),
+          makeGem("w8", 10, "Ezekiel 22:17–22", "House of Israel as Worthless Dross in the Furnace", "Prophetic Insight", false,
+            "Instead of refining into pure silver, copper, tin, iron, and lead, the people had become slag and dross—so Jehovah gathered them into Jerusalem’s furnace of judgment.",
+            ["Insight on the Scriptures (it-1), 'Dross'", "The Watchtower, w07 7/1 p. 14"],
+            "Ezekiel 22:18–20 compares unrepentant ones to dross in a smelting furnace—a vivid warning against letting corruption harden in our hearts.",
+            "Ezekiel 22:18 20 dross furnace"),
+          makeGem("w8", 11, "Ezekiel 22:23–29", "Corrupt Princes, Priests, Prophets, and Extortioners", "Practical Lesson", false,
+            "Leaders acted like ravening wolves, priests blurred clean and unclean, prophets whitewashed lies, and many extorted the poor—showing widespread moral collapse.",
+            ["The Watchtower, w07 7/1 p. 14"],
+            "Ezekiel 22:25–29 shows how moral decay spreads when leaders and teachers ignore justice and exploit the vulnerable.",
+            "Ezekiel 22:25 29 princes priests prophets"),
+          makeGem("w8", 12, "Ezekiel 22:30, 31", "Searching for Someone to Stand in the Gap", "Workbook Featured", true,
+            "Jehovah looked for a faithful person to 'build up a stone wall and stand in the gap' for the land, yet found no one—highlighting the rare value of loyal integrity.",
+            ["Pure Worship of Jehovah—Restored at Last! (rr), chap. 6, par. 8", "The Watchtower, w07 7/1 p. 14"],
+            "Ezekiel 22:30 notes how rare it was to find someone to 'stand in the gap.' Today, standing firm for pure worship and integrity is a precious privilege.",
+            "Ezekiel 22:30 stand in the gap")
+        ]
+      },
+      {
+        id: "2027-02-15",
+        dateLabel: "February 15–21, 2027",
+        reading: "Ezekiel 23–24",
+        focus: "Oholah & Oholibah Exposed & The Boiling Cooking Pot",
+        workbookPrompt: "What does the illustration of the boiling cooking pot in Ezekiel 24 teach us about Jehovah’s justice?",
+        wolBookQuery: "Ezekiel 23-24",
+        pubQuery: "Pure Worship Ezekiel 23 24 boiling cooking pot",
+        videoQuery: "Ezekiel 24 boiling pot pure worship",
+        gems: [
+          makeGem("w9", 1, "Ezekiel 23:1–4", "Two Sisters — Samaria (Oholah) and Jerusalem (Oholibah)", "Prophetic Insight", false,
+            "Using two symbolic sisters—Oholah (Samaria, northern kingdom) and Oholibah (Jerusalem, southern kingdom)—Jehovah illustrated how both became unfaithful to Him.",
+            ["Insight on the Scriptures (it-2), 'Oholah'", "The Watchtower, w07 7/1 p. 14"],
+            "Ezekiel 23:1–4 uses the two sisters Samaria and Jerusalem to show how unfaithfulness to Jehovah leads to ruin.",
+            "Ezekiel 23:1 4 Oholah Oholibah"),
+          makeGem("w9", 2, "Ezekiel 23:5–10", "Samaria’s Fatal Alliances With Assyria", "Historical/Cultural Context", false,
+            "Samaria lusted after Assyria’s military power and idols, leading to her downfall at the hands of the very nation she courted.",
+            ["The Watchtower, w07 7/1 p. 14"],
+            "Ezekiel 23:5–10 shows how trusting worldly powers and idols betrays those who rely on them.",
+            "Ezekiel 23:5 10 Assyrians"),
+          makeGem("w9", 3, "Ezekiel 23:11–21", "Jerusalem Went Even Further in Unfaithfulness", "Practical Lesson", false,
+            "Even after seeing Samaria’s ruin, Jerusalem became worse—chasing Assyrians and Babylonians and repeating youthful immorality.",
+            ["The Watchtower, w07 7/1 p. 14"],
+            "Ezekiel 23:11 warns against failing to learn from bad examples around us.",
+            "Ezekiel 23:11 even more corrupt"),
+          makeGem("w9", 4, "Ezekiel 23:22–35", "Reaping the Consequences of Spiritual Adultery", "Prophetic Insight", false,
+            "Jehovah declared the very nations Jerusalem pursued would strip her and execute judgment because she forgot Jehovah.",
+            ["The Watchtower, w07 7/1 p. 14"],
+            "Ezekiel 23:25–29 shows that turning from Jehovah to worldly alliances eventually backfires.",
+            "Ezekiel 23:25 29 forgotten me"),
+          makeGem("w9", 5, "Ezekiel 23:36–49", "Judging Both Sisters for Bloodshed and Idolatry", "Pure Worship", false,
+            "Both sisters were judged for idolatry, child sacrifice, and defiling Jehovah’s sanctuary—clearing the land of shameless immorality.",
+            ["Pure Worship of Jehovah—Restored at Last! (rr), chap. 5, par. 7"],
+            "Ezekiel 23:37–39 underscores how seriously Jehovah views mixing worship with immorality and bloodshed.",
+            "Ezekiel 23:37 39 defiled my sanctuary"),
+          makeGem("w9", 6, "Ezekiel 24:1, 2", "“Write Down Today’s Date” — The Siege Begins", "Prophetic Insight", false,
+            "On the exact day Nebuchadnezzar began besieging Jerusalem (tenth month, tenth day, ninth year—January 15, 589 B.C.E.), Jehovah told Ezekiel to record the date.",
+            ["Insight on the Scriptures (it-1), 'Chronology'", "The Watchtower, w07 7/1 p. 14"],
+            "Ezekiel 24:1, 2 shows Jehovah pinpointing the exact start of Jerusalem’s siege, confirming His prophetic precision.",
+            "Ezekiel 24:1 2 write down today's date"),
+          makeGem("w9", 7, "Ezekiel 24:3–8", "The Boiling Cooking Pot — Exposing Rust and Bloodshed", "Workbook Featured", true,
+            "Jehovah told Ezekiel to put choice meat in a cooking pot over a strong fire, while the pot’s stubborn 'rust' (filth and bloodshed) remained inside—picturing Jerusalem’s impending judgment.",
+            ["The Watchtower, w07 7/1 p. 14", "Insight on the Scriptures (it-2), 'Pot'"],
+            "Ezekiel 24:3–6 uses a boiling pot with stubborn rust inside to picture how deep corruption must be dealt with when judgment arrives.",
+            "Ezekiel 24:3 6 cooking pot rust"),
+          makeGem("w9", 8, "Ezekiel 24:9–14", "Piling Up Wood and Leaving the Pot Empty on Coals", "Prophetic Insight", false,
+            "Jehovah piled wood high, boiled the pot thoroughly, and set it empty on hot coals until its bronze glowed hot and its stubborn rust melted away.",
+            ["The Watchtower, w07 7/1 p. 14"],
+            "Ezekiel 24:11, 12 shows how thoroughly Jehovah’s fire purges stubborn uncleanness.",
+            "Ezekiel 24:11 12 empty on its coals"),
+          makeGem("w9", 9, "Ezekiel 24:15–18", "“The Desire of Your Eyes” — Losing His Beloved Wife", "Jehovah's Qualities", false,
+            "Jehovah told Ezekiel His beloved wife—'the desire of your eyes'—would die suddenly, yet Ezekiel was not to weep openly or mourn outwardly.",
+            ["The Watchtower, w07 7/1 p. 14", "Draw Close to Jehovah (cl), chap. 25"],
+            "Ezekiel 24:16–18 shows the immense personal sacrifice Ezekiel made when his beloved wife died, while trusting Jehovah’s wisdom.",
+            "Ezekiel 24:16 18 desire of your eyes"),
+          makeGem("w9", 10, "Ezekiel 24:19–24", "A Sign for the Exiles — Grief Beyond Outward Mourning", "Practical Lesson", false,
+            "Ezekiel’s restraint served as a sign: Jerusalem’s fall and the loss of what the exiles held dear would be so overwhelming that outward mourning rituals wouldn’t even begin to express it.",
+            ["The Watchtower, w07 7/1 p. 14"],
+            "Ezekiel 24:21–24 shows how Ezekiel’s obedience became a prophetic sign pointing exiles to Jehovah’s sovereignty.",
+            "Ezekiel 24:21 24 sign for you"),
+          makeGem("w9", 11, "Ezekiel 24:25–27", "Mouth Opened When the Fugitive Arrives", "Prophetic Insight", false,
+            "When a survivor arrived with news that Jerusalem had fallen, Ezekiel’s mouth would be opened so he could speak again to the exiles.",
+            ["The Watchtower, w07 7/1 p. 14"],
+            "Ezekiel 24:26, 27 shows Jehovah’s exact timing in opening Ezekiel’s mouth once news of the city’s fall arrived.",
+            "Ezekiel 24:26 27 your mouth will be opened"),
+          makeGem("w9", 12, "Ezekiel 24:18", "Acting in the Morning as Commanded", "Practical Lesson", false,
+            "Ezekiel spoke to the people in the morning and did just as he was commanded—showing prompt obedience even amid deep personal sorrow.",
+            ["The Watchtower, w07 7/1 p. 14"],
+            "Ezekiel 24:18 highlights prompt, faithful obedience even when carrying heavy personal grief.",
+            "Ezekiel 24:18 spoke to the people in the morning")
+        ]
+      },
+      {
+        id: "2027-02-22",
+        dateLabel: "February 22–28, 2027",
+        reading: "Ezekiel 25–26",
+        focus: "Judgments on Ammon, Moab, Edom, Philistia & Tyre",
+        workbookPrompt: "Why did Jehovah pronounce judgment against nations like Ammon, Moab, Edom, Philistia, and Tyre, and what does that teach us?",
+        wolBookQuery: "Ezekiel 25-26",
+        pubQuery: "Pure Worship Ezekiel 25 26 Ammon Moab Edom Tyre",
+        videoQuery: "Ezekiel 26 Tyre prophecy fulfilled",
+        gems: [
+          makeGem("w10", 1, "Ezekiel 25:1–5", "Ammon’s Malicious Glee Over the Sanctuary", "Prophetic Insight", false,
+            "Ammon rejoiced when Jehovah’s sanctuary was profaned and Israel went into exile. In judgment, Ammon would become a pasture for camels and a resting place for flocks.",
+            ["Insight on the Scriptures (it-1), 'Ammon'", "The Watchtower, w07 7/1 p. 15"],
+            "Ezekiel 25:2–5 warns against gloating when God’s people face trials; Ammon’s malicious joy brought her own downfall.",
+            "Ezekiel 25:2 5 sons of Ammon"),
+          makeGem("w10", 2, "Ezekiel 25:6, 7", "Clapping Hands and Stamping Feet in Derision", "Practical Lesson", false,
+            "Unlike Ezekiel’s earnest warning gestures, Ammon clapped hands and stamped feet in derision—showing how motive gives the same outward gesture opposite meaning.",
+            ["The Watchtower, w07 7/1 p. 15"],
+            "Ezekiel 25:6 shows that mocking or cheering at others’ distress invites Jehovah’s judgment.",
+            "Ezekiel 25:6 clapped your hands"),
+          makeGem("w10", 3, "Ezekiel 25:8–11", "Moab and Seir Claiming Judah Was Like Other Nations", "Prophetic Insight", false,
+            "Moab and Seir (Edom) dismissed Judah’s special relationship with Jehovah, so Jehovah opened their flank to eastern raiders and brought them to an end.",
+            ["Insight on the Scriptures (it-2), 'Moab'", "The Watchtower, w07 7/1 p. 15"],
+            "Ezekiel 25:8–11 shows Jehovah defending His people’s identity and judging nations that treated them lightly.",
+            "Ezekiel 25:8 11 Moab and Seir"),
+          makeGem("w10", 4, "Ezekiel 25:12–14", "Edom’s Long-Standing Vengeance Paid Back", "Prophetic Insight", false,
+            "Edom acted with enduring vengeance against Judah, so Jehovah stretched out His hand against Edom and used His people Israel to execute vengeance on Edom.",
+            ["Insight on the Scriptures (it-1), 'Edom'", "The Watchtower, w07 7/1 p. 15"],
+            "Ezekiel 25:12–14 reminds us that holding bitter grudges and taking vengeful action against God’s people brings divine reckoning.",
+            "Ezekiel 25:12 14 Edom acted with vengeance"),
+          makeGem("w10", 5, "Ezekiel 25:15–17", "Philistia’s Retaliation With Malicious Contempt", "Prophetic Insight", false,
+            "Philistia acted out of long-standing hostility to destroy, so Jehovah executed fierce acts of vengeance and made them know He is Jehovah.",
+            ["Insight on the Scriptures (it-2), 'Philistines'", "The Watchtower, w07 7/1 p. 15"],
+            "Ezekiel 25:15–17 reinforces that Jehovah notices persistent hostility toward His people and acts in due time.",
+            "Ezekiel 25:15 17 Philistines"),
+          makeGem("w10", 6, "Ezekiel 26:1–6", "Tyre’s Pride Over Jerusalem’s Fall", "Workbook Featured", true,
+            "Wealthy Tyre gloated that Jerusalem’s broken gates opened trade to her—so Jehovah declared many nations would rise against Tyre like surging sea waves.",
+            ["Insight on the Scriptures (it-2), 'Tyre'", "The Watchtower, w07 7/1 p. 15"],
+            "Ezekiel 26:2–4 warns against profiting or gloating over others’ misfortune; arrogant Tyre faced waves of judgment.",
+            "Ezekiel 26:2 4 Tyre many nations"),
+          makeGem("w10", 7, "Ezekiel 26:7–11", "Nebuchadnezzar’s Siege Towers and Cavalry Against Tyre", "Prophetic Insight", false,
+            "Ezekiel accurately foretold King Nebuchadnezzar besieging mainland Tyre with battering rams, siege walls, horses, and chariots—slaying her daughters (dependent towns).",
+            ["Insight on the Scriptures (it-2), 'Nebuchadnezzar'", "The Watchtower, w07 7/1 p. 15"],
+            "Ezekiel 26:7–11 gives remarkable prophetic detail about Babylon’s siege against Tyre, strengthening our trust in Bible prophecy.",
+            "Ezekiel 26:7 11 king of Babylon Tyre"),
+          makeGem("w10", 8, "Ezekiel 26:12", "Scraping Stones, Timber, and Dust Into the Sea", "Prophetic Insight", false,
+            "Ezekiel foretold that Tyre’s stones, timber, and soil would be scraped and cast into the sea—remarkably echoed later when Alexander the Great built a causeway using ruins to reach island Tyre.",
+            ["Insight on the Scriptures (it-2), 'Tyre'", "The Watchtower, w07 7/1 p. 15"],
+            "Ezekiel 26:12 foretold Tyre’s stones, timber, and dust being cast into the sea—a striking example of how Bible prophecy is fulfilled over time.",
+            "Ezekiel 26:12 stones and your timber and your dust"),
+          makeGem("w10", 9, "Ezekiel 26:13–18", "Silencing Songs & Turning Tyre Into a Bare Rock", "Prophetic Insight", false,
+            "Tyre’s noisy songs and harp music would be silenced, leaving her a bare, shining rock where nets are spread—causing coastal rulers to tremble in amazement.",
+            ["The Watchtower, w07 7/1 p. 15"],
+            "Ezekiel 26:13, 14 contrasts Tyre’s former boastful splendor with a bare rock where nets are spread—showing how fleeting worldly wealth is.",
+            "Ezekiel 26:13 14 bare, shining rock"),
+          makeGem("w10", 10, "Ezekiel 26:19–21", "Descending to the Pit — “You Will Be No More”", "Prophetic Insight", false,
+            "Jehovah declared that when He brought deep waters over Tyre, she would go down to the pit among the dead and be found no more.",
+            ["The Watchtower, w07 7/1 p. 15"],
+            "Ezekiel 26:19–21 underscores the finality of Jehovah’s judgment against unrepentant pride.",
+            "Ezekiel 26:19 21 down to the pit"),
+          makeGem("w10", 11, "Ezekiel 26:4", "“They Will Bring Down the Walls of Tyre”", "Prophetic Insight", false,
+            "Even fortified walls built up over centuries could not stand against Jehovah’s word when His appointed time came.",
+            ["Insight on the Scriptures (it-2), 'Tyre'"],
+            "Ezekiel 26:4 reminds us that no human fortification is stronger than Jehovah’s word.",
+            "Ezekiel 26:4 walls of Tyre"),
+          makeGem("w10", 12, "Ezekiel 26:6", "Knowing That I Am Jehovah Through Fulfilled Judgment", "Pure Worship", false,
+            "As with every judgment in Ezekiel, Tyre’s downfall served to prove Jehovah’s sovereignty so nations would know He is Jehovah.",
+            ["Pure Worship of Jehovah—Restored at Last! (rr), chap. 6, par. 15"],
+            "Ezekiel 26:6 ties Tyre’s judgment back to the central theme: people will have to know that Jehovah is the true God.",
+            "Ezekiel 26:6 know that I am Jehovah")
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE & LOCAL STORAGE HELPERS (100% CLIENT-SIDE)
+    // =========================================================================
+    const STORAGE_KEYS = {
+      STARRED: "jw_gem_finder_starred_v3",
+      REFLECTIONS: "jw_gem_finder_reflections_v3"
+    };
+
+    let state = {
+      selectedWeekId: "2026-12-14",
+      searchQuery: "",
+      activeCategory: "ALL",
+      starredGems: loadJson(STORAGE_KEYS.STARRED, []),
+      reflections: loadJson(STORAGE_KEYS.REFLECTIONS, {})
+    };
+
+    function loadJson(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function saveJson(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (e) {
+        // Ignore storage errors gracefully
+      }
+    }
+
+    function getActiveWeekObj() {
+      return SCHEDULE_2026.find(w => w.id === state.selectedWeekId) || SCHEDULE_2026[0];
+    }
+
+    function getAllGemsAcrossLibrary() {
+      const list = [];
+      SCHEDULE_2026.forEach(week => {
+        (week.gems || []).forEach(gem => {
+          list.push({
+            ...gem,
+            weekId: week.id,
+            weekDateLabel: week.dateLabel,
+            weekReading: week.reading
+          });
+        });
+      });
+      return list;
+    }
+
+    function getGemsForCurrentView() {
+      if (state.searchQuery.trim() !== "") {
+        const q = state.searchQuery.trim().toLowerCase();
+        return getAllGemsAcrossLibrary().filter(gem => {
+          const hay = [
+            gem.scripture,
+            gem.title,
+            gem.category,
+            gem.insight,
+            gem.comment,
+            gem.weekReading,
+            gem.weekDateLabel,
+            ...(gem.references || [])
+          ].join(" ").toLowerCase();
+          return hay.includes(q);
+        });
+      }
+      const week = getActiveWeekObj();
+      return (week.gems || []).map(gem => ({
+        ...gem,
+        weekId: week.id,
+        weekDateLabel: week.dateLabel,
+        weekReading: week.reading
+      }));
+    }
+
+    // =========================================================================
+    // 3. DOM REFERENCES
+    // =========================================================================
+    const weekSelect = document.getElementById("weekSelect");
+    const prevWeekBtn = document.getElementById("prevWeekBtn");
+    const currentWeekBtn = document.getElementById("currentWeekBtn");
+    const nextWeekBtn = document.getElementById("nextWeekBtn");
+    const toggleCustomBtn = document.getElementById("toggleCustomBtn");
+    const customRangePanel = document.getElementById("customRangePanel");
+    const customRangeForm = document.getElementById("customRangeForm");
+    const customScriptureInput = document.getElementById("customScriptureInput");
+    const clearSearchBtn = document.getElementById("clearSearchBtn");
+
+    const activeReadingBadge = document.getElementById("activeReadingBadge");
+    const activeDateLabel = document.getElementById("activeDateLabel");
+    const activeFocusTag = document.getElementById("activeFocusTag");
+    const activeWorkbookPrompt = document.getElementById("activeWorkbookPrompt");
+    const wolReadingLink = document.getElementById("wolReadingLink");
+    const jwWorkbookLink = document.getElementById("jwWorkbookLink");
+    const jwVideoSearchLink = document.getElementById("jwVideoSearchLink");
+    const wolPubSearchLink = document.getElementById("wolPubSearchLink");
+
+    const categoryFilterBar = document.getElementById("categoryFilterBar");
+    const gemCountDisplay = document.getElementById("gemCountDisplay");
+    const statusBanner = document.getElementById("statusBanner");
+    const gemsContainer = document.getElementById("gemsContainer");
+
+    const reflectionWeekLabel = document.getElementById("reflectionWeekLabel");
+    const weeklyReflectionTextarea = document.getElementById("weeklyReflectionTextarea");
+    const autoSaveIndicator = document.getElementById("autoSaveIndicator");
+
+    const openNotesBtn = document.getElementById("openNotesBtn");
+    const closeNotesBtn = document.getElementById("closeNotesBtn");
+    const notesDrawer = document.getElementById("notesDrawer");
+    const notesDrawerBackdrop = document.getElementById("notesDrawerBackdrop");
+    const savedGemsList = document.getElementById("savedGemsList");
+    const savedCountBadge = document.getElementById("savedCountBadge");
+    const copyAllSavedBtn = document.getElementById("copyAllSavedBtn");
+
+    // =========================================================================
+    // 4. RENDERING HELPERS
+    // =========================================================================
+    function escapeHtml(str) {
+      if (!str) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function populateWeekDropdown() {
+      weekSelect.innerHTML = "";
+      SCHEDULE_2026.forEach((week, index) => {
+        const option = document.createElement("option");
+        option.value = week.id;
+        const labelSuffix = index === 0 ? " ★ Current Week" : ` (+${index} wk${index === 1 ? "" : "s"})`;
+        option.textContent = `${week.dateLabel} — ${week.reading}${labelSuffix}`;
+        if (week.id === state.selectedWeekId) {
+          option.selected = true;
+        }
+        weekSelect.appendChild(option);
+      });
+    }
+
+    function renderWeekHeader() {
+      const week = getActiveWeekObj();
+      const isSearching = state.searchQuery.trim() !== "";
+
+      if (isSearching) {
+        const q = state.searchQuery.trim();
+        activeReadingBadge.textContent = `Search: “${q}”`;
+        activeDateLabel.textContent = "Across All 11 Weeks (132 Gems)";
+        activeFocusTag.textContent = "Cross-Library Filter";
+        activeWorkbookPrompt.textContent = "Showing matching pre-loaded spiritual gems from this week and the next 10 weeks, plus quick links to WOL and JW.org.";
+
+        const qEnc = encodeURIComponent(q);
+        wolReadingLink.href = `https://wol.jw.org/en/wol/s/r1/lp-e?q=${qEnc}`;
+        jwVideoSearchLink.href = `https://www.jw.org/en/search/?q=${qEnc}`;
+        wolPubSearchLink.href = `https://wol.jw.org/en/wol/s/r1/lp-e?q=${qEnc}`;
+      } else {
+        activeReadingBadge.textContent = week.reading;
+        activeDateLabel.textContent = week.dateLabel;
+        activeFocusTag.textContent = week.focus;
+        activeWorkbookPrompt.textContent = week.workbookPrompt;
+
+        wolReadingLink.href = `https://wol.jw.org/en/wol/s/r1/lp-e?q=${encodeURIComponent(week.wolBookQuery || week.reading)}`;
+        jwVideoSearchLink.href = `https://www.jw.org/en/search/?q=${encodeURIComponent(week.videoQuery || week.reading)}`;
+        wolPubSearchLink.href = `https://wol.jw.org/en/wol/s/r1/lp-e?q=${encodeURIComponent(week.pubQuery || week.reading)}`;
+      }
+
+      reflectionWeekLabel.textContent = week.reading;
+      weeklyReflectionTextarea.value = state.reflections[week.id] || "";
+    }
+
+    function getCategoryBadgeClasses(category) {
+      switch (category) {
+        case "Workbook Featured":
+          return "bg-amber-100 text-gemamber-600 border-amber-300/80";
+        case "Jehovah's Qualities":
+          return "bg-indigojw-50 text-indigojw-700 border-indigojw-100";
+        case "Prophetic Insight":
+          return "bg-purple-50 text-purple-700 border-purple-200";
+        case "Practical Lesson":
+          return "bg-emerald-50 text-emerald-700 border-emerald-200";
+        case "Ministry & Courage":
+          return "bg-sky-50 text-sky-700 border-sky-200";
+        case "Pure Worship":
+          return "bg-amber-50 text-amber-800 border-amber-200";
+        case "Historical/Cultural Context":
+          return "bg-stone-100 text-stone-700 border-stone-300";
+        default:
+          return "bg-paper-100 text-slate-700 border-paper-300";
+      }
+    }
+
+    function isGemStarred(gemId) {
+      return state.starredGems.some(item => item.id === gemId);
+    }
+
+    function renderGems() {
+      const baseGems = getGemsForCurrentView();
+      const filteredGems = state.activeCategory === "ALL"
+        ? baseGems
+        : baseGems.filter(g => g.category === state.activeCategory);
+
+      gemCountDisplay.textContent = `Showing ${filteredGems.length} ${filteredGems.length === 1 ? "gem" : "gems"}`;
+
+      if (filteredGems.length === 0) {
+        const qText = state.searchQuery.trim();
+        const wolFallbackUrl = `https://wol.jw.org/en/wol/s/r1/lp-e?q=${encodeURIComponent(qText || getActiveWeekObj().reading)}`;
+        const jwFallbackUrl = `https://www.jw.org/en/search/?q=${encodeURIComponent(qText || getActiveWeekObj().reading)}`;
+
+        gemsContainer.innerHTML = `
+          <div class="bg-white rounded-2xl border border-paper-200 p-8 text-center space-y-4">
+            <h3 class="editorial-title text-lg font-semibold text-slateink-900">
+              No Gems in This Filter
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-500 max-w-md mx-auto">
+              ${qText
+                ? `No pre-loaded gems matched “${escapeHtml(qText)}” under this category filter. Try “All Gems” or open WOL / JW.org directly:`
+                : "No gems in this category for the selected week. Tap “All Gems” to view all 12 gems for this reading portion."}
+            </p>
+            <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
+              <button type="button" onclick="resetCategoryAndSearch()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indigojw-700 hover:bg-indigojw-800 text-white text-xs font-semibold transition">
+                Show All Gems
+              </button>
+              <a href="${wolFallbackUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-paper-100 hover:bg-paper-200 text-slateink-800 border border-paper-300 text-xs font-semibold transition">
+                Search WOL
+              </a>
+              <a href="${jwFallbackUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white hover:bg-amber-50 text-gemamber-600 border border-amber-200 text-xs font-semibold transition">
+                Search JW.org
+              </a>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const isSearching = state.searchQuery.trim() !== "";
+
+      gemsContainer.innerHTML = filteredGems.map(gem => {
+        const starred = isGemStarred(gem.id);
+        const badgeClasses = getCategoryBadgeClasses(gem.category);
+        const wolHref = `https://wol.jw.org/en/wol/s/r1/lp-e?q=${encodeURIComponent(gem.wolQuery || gem.scripture)}`;
+        const jwHref = `https://www.jw.org/en/search/?q=${encodeURIComponent(gem.scripture)}`;
+        const refsList = Array.isArray(gem.references) ? gem.references : [];
+
+        return `
+          <article class="bg-white rounded-2xl border ${gem.isFeatured ? 'border-amber-300/90 ring-1 ring-amber-200/50' : 'border-paper-200'} shadow-sm p-4 sm:p-6 space-y-4 transition hover:border-paper-300">
+            <div class="flex items-start justify-between gap-3">
+              <div class="space-y-1.5">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold bg-indigojw-700 text-white tracking-wide">
+                    ${escapeHtml(gem.scripture)}
+                  </span>
+                  <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-medium border ${badgeClasses}">
+                    ${escapeHtml(gem.category)}
+                  </span>
+                  ${isSearching ? `
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium bg-paper-100 text-slate-600 border border-paper-300">
+                      ${escapeHtml(gem.weekReading)} (${escapeHtml(gem.weekDateLabel)})
+                    </span>
+                  ` : ""}
+                </div>
+                <h3 class="editorial-title text-lg sm:text-xl font-semibold text-slateink-900 leading-snug pt-0.5">
+                  ${escapeHtml(gem.title)}
+                </h3>
+              </div>
+
+              <button
+                type="button"
+                onclick="toggleStarGem('${escapeHtml(gem.id)}')"
+                aria-label="${starred ? 'Remove from My Meeting Notes' : 'Save to My Meeting Notes'}"
+                title="${starred ? 'Saved in My Meeting Notes' : 'Star for Meeting Notes'}"
+                class="p-2.5 rounded-xl border ${starred ? 'bg-amber-50 border-amber-300 text-gemamber-600' : 'bg-paper-50 border-paper-200 text-slate-400 hover:text-gemamber-600 hover:bg-amber-50/60'} transition shrink-0"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="${starred ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                </svg>
+              </button>
+            </div>
+
+            <p class="text-sm sm:text-[15px] text-slateink-700 leading-relaxed">
+              ${escapeHtml(gem.insight)}
+            </p>
+
+            <div class="rounded-xl bg-paper-50 border border-paper-200 p-3.5 sm:p-4 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-indigojw-600 flex items-center gap-1.5">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                  Concise Meeting Comment (~30 sec)
+                </span>
+                <button
+                  type="button"
+                  onclick="copyCommentText('${escapeHtml(gem.id)}', this)"
+                  class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white hover:bg-indigojw-50 active:scale-[0.98] text-indigojw-700 border border-paper-300 text-xs font-medium transition"
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  <span>Copy Comment</span>
+                </button>
+              </div>
+              <p class="text-xs sm:text-sm text-slateink-800 italic leading-relaxed">
+                “${escapeHtml(gem.comment)}”
+              </p>
+            </div>
+
+            <div class="pt-1 border-t border-paper-200/80 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+              <div class="space-y-1">
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                  WOL Publications &amp; JW.org Media
+                </span>
+                <ul class="space-y-1">
+                  ${refsList.map(ref => `
+                    <li class="text-xs text-slate-600 flex items-start gap-1.5">
+                      <span class="text-gemamber-600 font-bold mt-0.5">•</span>
+                      <span>${escapeHtml(ref)}</span>
+                    </li>
+                  `).join("")}
+                </ul>
+              </div>
+
+              <div class="self-start sm:self-end shrink-0 flex items-center gap-2">
+                <a
+                  href="${jwHref}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1 px-2.5 py-2 rounded-xl bg-white hover:bg-amber-50 text-gemamber-600 text-xs font-semibold border border-amber-200 transition"
+                >
+                  <span>JW.org</span>
+                </a>
+                <a
+                  href="${wolHref}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-paper-100 hover:bg-indigojw-50 text-indigojw-700 text-xs font-semibold border border-paper-300/80 transition"
+                >
+                  <span>Verify on WOL</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    // =========================================================================
+    // 5. CLIPBOARD & STARRED NOTES DRAWER
+    // =========================================================================
+    function copyStringFallback(text) {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.focus();
+      textarea.select();
+      try {
+        document.execCommand("copy");
+      } catch (err) {
+        // Silent fallback
+      }
+      document.body.removeChild(textarea);
+    }
+
+    window.copyCommentText = function(gemId, btnElement) {
+      const allGems = [...getAllGemsAcrossLibrary(), ...state.starredGems];
+      const gem = allGems.find(g => g.id === gemId);
+      if (!gem) return;
+
+      copyStringFallback(`${gem.scripture} — ${gem.comment}`);
+      if (btnElement) {
+        const originalHtml = btnElement.innerHTML;
+        btnElement.innerHTML = `<span class="text-emerald-700 font-semibold">Copied!</span>`;
+        setTimeout(() => {
+          btnElement.innerHTML = originalHtml;
+        }, 1600);
+      }
+    };
+
+    window.toggleStarGem = function(gemId) {
+      const existingIndex = state.starredGems.findIndex(g => g.id === gemId);
+      if (existingIndex >= 0) {
+        state.starredGems.splice(existingIndex, 1);
+      } else {
+        const gem = getAllGemsAcrossLibrary().find(g => g.id === gemId);
+        if (gem) {
+          state.starredGems.unshift({
+            ...gem,
+            weekLabel: `${gem.weekDateLabel} (${gem.weekReading})`
+          });
+        }
+      }
+      saveJson(STORAGE_KEYS.STARRED, state.starredGems);
+      updateSavedDrawerUI();
+      renderGems();
+    };
+
+    function updateSavedDrawerUI() {
+      savedCountBadge.textContent = state.starredGems.length;
+
+      if (state.starredGems.length === 0) {
+        savedGemsList.innerHTML = `
+          <div class="rounded-2xl border border-dashed border-paper-300 bg-white p-6 text-center space-y-2 mt-4">
+            <p class="editorial-title text-base font-semibold text-slateink-800">No Starred Gems Yet</p>
+            <p class="text-xs text-slate-500 leading-relaxed">
+              Tap the star icon on any spiritual gem card to save it here for your midweek meeting.
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      savedGemsList.innerHTML = state.starredGems.map(gem => `
+        <div class="bg-white rounded-xl border border-paper-200 p-3.5 space-y-2 shadow-2xs">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="text-[11px] font-medium text-slate-400 block">${escapeHtml(gem.weekLabel || "")}</span>
+              <span class="text-xs font-bold text-indigojw-700">${escapeHtml(gem.scripture)}</span>
+              <h4 class="text-sm font-semibold text-slateink-900">${escapeHtml(gem.title)}</h4>
+            </div>
+            <button
+              type="button"
+              onclick="toggleStarGem('${escapeHtml(gem.id)}')"
+              title="Remove"
+              class="text-slate-400 hover:text-rose-600 p-1 rounded-lg transition"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            </button>
+          </div>
+          <p class="text-xs text-slateink-700 italic bg-paper-50 p-2.5 rounded-lg border border-paper-200">
+            “${escapeHtml(gem.comment)}”
+          </p>
+          <div class="flex items-center justify-between pt-1">
+            <a
+              href="https://wol.jw.org/en/wol/s/r1/lp-e?q=${encodeURIComponent(gem.wolQuery || gem.scripture)}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-[11px] font-medium text-indigojw-700 hover:underline"
+            >
+              Open in WOL →
+            </a>
+            <button
+              type="button"
+              onclick="copyCommentText('${escapeHtml(gem.id)}', this)"
+              class="text-[11px] font-semibold text-gemamber-600 hover:underline"
+            >
+              Copy Comment
+            </button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function openDrawer() {
+      notesDrawerBackdrop.classList.remove("hidden");
+      notesDrawer.classList.remove("translate-x-full");
+    }
+
+    function closeDrawer() {
+      notesDrawer.classList.add("translate-x-full");
+      notesDrawerBackdrop.classList.add("hidden");
+    }
+
+    // =========================================================================
+    // 6. EVENTS & INITIALIZATION
+    // =========================================================================
+    function showSearchBanner(query) {
+      statusBanner.classList.remove("hidden");
+      statusBanner.className = "rounded-2xl border p-4 text-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-indigojw-50 border-indigojw-200 text-indigojw-800";
+      statusBanner.innerHTML = `
+        <span>Filtering all <strong>${getAllGemsAcrossLibrary().length} pre-loaded gems</strong> for <strong>“${escapeHtml(query)}”</strong>.</span>
+        <button type="button" onclick="resetLibrarySearch()" class="self-start sm:self-auto px-3 py-1.5 rounded-lg bg-white border border-indigojw-200 text-xs font-semibold text-indigojw-700 hover:bg-indigojw-100/50 transition">
+          Back to Weekly View
+        </button>
+      `;
+    }
+
+    function hideBanner() {
+      statusBanner.classList.add("hidden");
+    }
+
+    window.resetLibrarySearch = function() {
+      state.searchQuery = "";
+      customScriptureInput.value = "";
+      clearSearchBtn.classList.add("hidden");
+      hideBanner();
+      renderWeekHeader();
+      renderGems();
+    };
+
+    window.resetCategoryAndSearch = function() {
+      state.activeCategory = "ALL";
+      state.searchQuery = "";
+      customScriptureInput.value = "";
+      clearSearchBtn.classList.add("hidden");
+      hideBanner();
+      updateFilterPillsUI();
+      renderWeekHeader();
+      renderGems();
+    };
+
+    function selectWeekById(weekId) {
+      state.searchQuery = "";
+      customScriptureInput.value = "";
+      clearSearchBtn.classList.add("hidden");
+      state.selectedWeekId = weekId;
+      hideBanner();
+      populateWeekDropdown();
+      renderWeekHeader();
+      renderGems();
+    }
+
+    weekSelect.addEventListener("change", (e) => selectWeekById(e.target.value));
+
+    prevWeekBtn.addEventListener("click", () => {
+      const idx = SCHEDULE_2026.findIndex(w => w.id === state.selectedWeekId);
+      if (idx > 0) selectWeekById(SCHEDULE_2026[idx - 1].id);
+    });
+
+    nextWeekBtn.addEventListener("click", () => {
+      const idx = SCHEDULE_2026.findIndex(w => w.id === state.selectedWeekId);
+      if (idx >= 0 && idx < SCHEDULE_2026.length - 1) selectWeekById(SCHEDULE_2026[idx + 1].id);
+    });
+
+    currentWeekBtn.addEventListener("click", () => selectWeekById(SCHEDULE_2026[0].id));
+
+    toggleCustomBtn.addEventListener("click", () => {
+      customRangePanel.classList.toggle("hidden");
+      if (!customRangePanel.classList.contains("hidden")) customScriptureInput.focus();
+    });
+
+    customRangeForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const rawQuery = customScriptureInput.value.trim();
+      if (!rawQuery) {
+        window.resetLibrarySearch();
+        return;
+      }
+      state.searchQuery = rawQuery;
+      clearSearchBtn.classList.remove("hidden");
+      showSearchBanner(rawQuery);
+      renderWeekHeader();
+      renderGems();
+    });
+
+    clearSearchBtn.addEventListener("click", () => window.resetLibrarySearch());
+
+    function updateFilterPillsUI() {
+      const pills = categoryFilterBar.querySelectorAll(".filter-pill");
+      pills.forEach(pill => {
+        const cat = pill.getAttribute("data-category");
+        if (cat === state.activeCategory) {
+          pill.className = "filter-pill active shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigojw-700 text-white shadow-xs transition";
+        } else {
+          pill.className = "filter-pill shrink-0 px-3.5 py-2 rounded-xl text-xs font-medium bg-white text-slate-700 border border-paper-300 hover:bg-paper-100 transition";
+        }
+      });
+    }
+
+    categoryFilterBar.addEventListener("click", (e) => {
+      const btn = e.target.closest(".filter-pill");
+      if (!btn) return;
+      state.activeCategory = btn.getAttribute("data-category");
+      updateFilterPillsUI();
+      renderGems();
+    });
+
+    let saveTimeout = null;
+    weeklyReflectionTextarea.addEventListener("input", () => {
+      const week = getActiveWeekObj();
+      autoSaveIndicator.textContent = "Saving...";
+      clearTimeout(saveTimeout);
+      saveTimeout = setTimeout(() => {
+        state.reflections[week.id] = weeklyReflectionTextarea.value;
+        saveJson(STORAGE_KEYS.REFLECTIONS, state.reflections);
+        autoSaveIndicator.textContent = "Saved locally";
+      }, 300);
+    });
+
+    openNotesBtn.addEventListener("click", openDrawer);
+    closeNotesBtn.addEventListener("click", closeDrawer);
+    notesDrawerBackdrop.addEventListener("click", closeDrawer);
+
+    copyAllSavedBtn.addEventListener("click", () => {
+      if (state.starredGems.length === 0) return;
+      const compiled = state.starredGems
+        .map(g => `[${g.scripture}] ${g.title}\n"${g.comment}"`)
+        .join("\n\n");
+      copyStringFallback(compiled);
+
+      const orig = copyAllSavedBtn.textContent;
+      copyAllSavedBtn.textContent = "All Comments Copied!";
+      setTimeout(() => {
+        copyAllSavedBtn.textContent = orig;
+      }, 1800);
+    });
+
+    // Boot application immediately
+    populateWeekDropdown();
+    renderWeekHeader();
+    renderGems();
+    updateSavedDrawerUI();
+  </script>
+</body>
+</html>
